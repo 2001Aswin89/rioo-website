@@ -185,3 +185,116 @@ html[data-intro="playing"] [data-menu-button] {
 html[data-intro="done"] [data-preloader] {
   display: none;
 }
+
+/* ---------- Film grain ---------- */
+.noise {
+  background-image: url("/images/noise.png");
+  background-size: 160px 160px;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+}
+
+/* ---------- Footer orb glow (breathes, shifts and swirls in a seamless loop) ---------- */
+.footer-glow {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  margin-inline: auto;
+  width: min(1500px, 95vw);
+  height: 62%;
+  pointer-events: none;
+  /* dome shape that rises from the bottom edge and fades out softly */
+  -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 100%, #000 35%, transparent 72%);
+  mask-image: radial-gradient(ellipse 50% 100% at 50% 100%, #000 35%, transparent 72%);
+  animation: glow-breathe 7s ease-in-out infinite alternate;
+}
+.glow-blob {
+  position: absolute;
+  border-radius: 9999px;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.glow-blob--orange {
+  width: 55%;
+  aspect-ratio: 1;
+  left: 34%;
+  bottom: -32%;
+  background: radial-gradient(circle, #ff8a1f 0%, rgb(255 138 31 / 0) 65%);
+  animation: glow-drift-a 11s ease-in-out infinite alternate;
+}
+.glow-blob--magenta {
+  width: 50%;
+  aspect-ratio: 1;
+  left: 16%;
+  bottom: -30%;
+  background: radial-gradient(circle, #d0249c 0%, rgb(208 36 156 / 0) 65%);
+  animation: glow-drift-b 13s ease-in-out infinite alternate;
+}
+.glow-blob--purple {
+  width: 48%;
+  aspect-ratio: 1;
+  right: 12%;
+  bottom: -30%;
+  background: radial-gradient(circle, #7b2cf0 0%, rgb(123 44 240 / 0) 65%);
+  animation: glow-drift-c 12s ease-in-out infinite alternate;
+}
+.glow-blob--pink {
+  width: 40%;
+  aspect-ratio: 1;
+  left: 38%;
+  bottom: -18%;
+  background: radial-gradient(circle, #ff4f8b 0%, rgb(255 79 139 / 0) 62%);
+  animation: glow-drift-d 9s ease-in-out infinite alternate;
+}
+.glow-blob--core {
+  width: 30%;
+  aspect-ratio: 1;
+  left: 35%;
+  bottom: -20%;
+  background: radial-gradient(circle, rgb(255 214 170 / 0.9) 0%, rgb(255 214 170 / 0) 60%);
+  animation: glow-drift-e 8s ease-in-out infinite alternate;
+}
+@keyframes glow-breathe {
+  0% { transform: scale(1); opacity: 0.85; }
+  100% { transform: scale(1.06); opacity: 1; }
+}
+@keyframes glow-drift-a {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-12%, -6%) scale(1.1); }
+  100% { transform: translate(8%, -2%) scale(0.95); }
+}
+@keyframes glow-drift-b {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18%, -8%) scale(1.12); }
+  100% { transform: translate(28%, 2%) scale(0.92); }
+}
+@keyframes glow-drift-c {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-16%, -10%) scale(1.08); }
+  100% { transform: translate(-26%, 0) scale(1); }
+}
+@keyframes glow-drift-d {
+  0% { transform: translate(0, 0) scale(0.9); }
+  50% { transform: translate(14%, -4%) scale(1.15); }
+  100% { transform: translate(-14%, -6%) scale(1); }
+}
+@keyframes glow-drift-e {
+  0% { transform: translate(0, 0) scale(0.95); opacity: 0.7; }
+  100% { transform: translate(6%, -8%) scale(1.15); opacity: 1; }
+}
+@media (max-width: 767px) {
+  /* wider than the screen on phones, still centred (equal overflow on both sides) */
+  .footer-glow {
+    inset-inline: -30vw;
+    width: auto;
+    margin-inline: 0;
+    height: 46%;
+  }
+}
+/* reduced motion: keep the glow, stop it moving (an infinite loop at 0.01ms would flicker) */
+@media (prefers-reduced-motion: reduce) {
+  .footer-glow,
+  .glow-blob {
+    animation: none !important;
+  }
+}
