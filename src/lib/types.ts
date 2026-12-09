@@ -21,3 +21,14 @@ export type Project = {
   featured: boolean;
   sort_order: number;
 };
+
+export type Client = {
+  slug: string;
+  name: string;
+  url: string | null; // official website, when known
+  description: string; // follows the name: "<name> is ..."
+  logo: string; // white logo on transparent, under /public/clients
+  logo_width: number;
+  logo_height: number;
+  sort_order: number;
+};
