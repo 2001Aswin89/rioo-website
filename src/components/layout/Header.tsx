@@ -25,6 +25,24 @@ export default function Header() {
     setMenuOpen(false);
   }
 
+  // inner pages: the header hides on scroll down and slides back on scroll up
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>("[data-header]");
+    if (!header) return;
+    header.removeAttribute("data-hidden");
+    if (pathname === "/") return; // Home keeps the header in place (its scenes are pinned)
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 6) return;
+      const hide = y > lastY && y > 120 && document.documentElement.dataset.menu !== "open";
+      header.toggleAttribute("data-hidden", hide);
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+
   // tell the rest of the page the menu is open (CSS hides the pill; Lenis stops scrolling behind it)
   useEffect(() => {
     document.documentElement.dataset.menu = menuOpen ? "open" : "closed";
