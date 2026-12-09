@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Header from "@/components/layout/Header";
@@ -7,9 +7,11 @@ import Header from "@/components/layout/Header";
 /*
   Figma uses Gotham (a paid font). Montserrat is the closest free match.
   It's a variable font, so weights 300 -> 600 can animate smoothly (used on pill hover).
+  Self-hosted (latin subset, SIL Open Font License) so builds don't depend on reaching Google Fonts.
 */
-const montserrat = Montserrat({
-  subsets: ["latin"],
+const montserrat = localFont({
+  src: "../fonts/montserrat-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-montserrat",
   display: "swap",
 });

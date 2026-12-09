@@ -18,7 +18,12 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   // close the mobile menu whenever the route changes
-  useEffect(() => setMenuOpen(false), [pathname]);
+  // (React's "adjust state during render" pattern: cheaper than an effect, no extra paint)
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setMenuOpen(false);
+  }
 
   // tell the rest of the page the menu is open (CSS hides the pill; Lenis stops scrolling behind it)
   useEffect(() => {

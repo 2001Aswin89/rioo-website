@@ -98,6 +98,8 @@ export default function Preloader() {
 
     if (seen || reduce) {
       html.dataset.intro = "done";
+      // sessionStorage/matchMedia only exist in the browser, so this can't be decided during render
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActive(false);
       return;
     }
