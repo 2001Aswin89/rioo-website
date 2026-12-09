@@ -544,3 +544,291 @@ html[data-intro="done"] [data-preloader] {
     align-self: start;
   }
 }
+
+/* ---------- Work page ---------- */
+/* Figma Work frame (1728 wide): side margin 1.55vw, 3 columns of 31.1vw with a 1.83vw gap, card radius
+   ~0.56vw; Sort By bar at 11.07vw from the top, 3.03vw tall; grid starts at 15.8vw. */
+.work {
+  --work-pad: clamp(16px, 1.55vw, 40px);
+  --work-gap: clamp(12px, 1.83vw, 40px);
+  padding: clamp(96px, 11.07vw, 220px) var(--work-pad) clamp(120px, 10vw, 200px);
+}
+.work-toolbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: calc((100% - 2 * var(--work-gap)) / 3);
+  margin-bottom: clamp(16px, 1.7vw, 34px);
+}
+.work-toolbar > [data-sort] {
+  flex: 1;
+}
+.work-sortbar button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  height: clamp(44px, 3.03vw, 60px);
+  padding-inline: clamp(14px, 1.1vw, 22px);
+  border-radius: clamp(6px, 0.46vw, 10px);
+  background: var(--color-sortbar);
+  font-size: var(--text-body);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.work-sortbar button:hover {
+  background: #202020;
+}
+.work-sort-arrow {
+  width: clamp(14px, 0.95vw, 18px);
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.work-sort-arrow[data-open] {
+  transform: rotate(90deg); /* the arrow turns to point down */
+}
+.work-sort-panel {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + clamp(10px, 1.7vw, 30px));
+  visibility: hidden;
+  padding-block: clamp(10px, 1.6vw, 28px);
+  border-radius: clamp(6px, 0.46vw, 10px);
+  background: rgb(80 80 80 / 0.92);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.45);
+}
+.work-sort-panel button {
+  display: block;
+  width: 100%;
+  padding: clamp(9px, 0.72vw, 14px) clamp(14px, 1.1vw, 22px);
+  text-align: left;
+  font-size: var(--text-body);
+  letter-spacing: -0.01em;
+  color: rgb(255 255 255 / 0.62);
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+.work-sort-panel button:hover,
+.work-sort-panel button:focus-visible {
+  background: #0b0b0b; /* hovered row darkens to near-black */
+  color: #fff;
+  outline: none;
+}
+.work-sort-panel button[aria-pressed="true"] {
+  color: #fff;
+}
+.work-chip {
+  flex: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--color-chip);
+  font-size: clamp(13px, 0.9vw, 16px);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.work-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--work-gap);
+}
+.work-col {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--work-gap);
+}
+.work-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / var(--r, 1); /* height/width ratio set per card */
+  border-radius: clamp(6px, 0.56vw, 12px);
+  background: #1a1a1a;
+  opacity: 0; /* revealed by GSAP (see the noscript fallback in layout.tsx) */
+  visibility: hidden;
+  outline-offset: 3px;
+  transition: filter 0.5s var(--ease-out-expo);
+}
+.work-card-img {
+  object-fit: cover;
+  transition: transform 6s cubic-bezier(0.2, 0.6, 0.3, 1);
+}
+.work-card-info {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: clamp(14px, 1.4vw, 28px);
+  padding-top: 30%;
+  background: linear-gradient(0deg, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.4) 55%, transparent);
+}
+.work-card-info h2 {
+  font-size: clamp(16px, 1.3vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.work-card-info p {
+  margin-top: 4px;
+  font-size: clamp(12px, 0.85vw, 16px);
+  color: rgb(255 255 255 / 0.7);
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-card-info {
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-out-expo);
+  }
+  .work-card-info > * {
+    transform: translateY(18px);
+    transition: transform 0.6s var(--ease-out-expo);
+  }
+  .work-card:hover .work-card-info,
+  .work-card:focus-visible .work-card-info {
+    opacity: 1;
+  }
+  .work-card:hover .work-card-info > *,
+  .work-card:focus-visible .work-card-info > * {
+    transform: none;
+  }
+  .work-card:hover .work-card-img {
+    transform: scale(1.07);
+  }
+  .work-grid:has(.work-card:hover) .work-card:not(:hover) {
+    filter: brightness(0.55);
+  }
+}
+.work-empty {
+  padding: 10vh 0;
+  text-align: center;
+  color: rgb(255 255 255 / 0.6);
+}
+/* tablet: two columns (the three column boxes dissolve into one 2-column flow) */
+@media (max-width: 1023px) {
+  .work-toolbar {
+    width: calc((100% - var(--work-gap)) / 2);
+  }
+  .work-grid {
+    display: block;
+    columns: 2;
+    column-gap: var(--work-gap);
+  }
+  .work-col {
+    display: contents;
+  }
+  .work-card {
+    break-inside: avoid;
+    margin-bottom: var(--work-gap);
+  }
+}
+/* phone: one column */
+@media (max-width: 639px) {
+  .work-toolbar {
+    width: 100%;
+  }
+  .work-card {
+    aspect-ratio: 1 / min(var(--r, 1), 1.1); /* no screen-filling portrait cards on phones */
+  }
+  .work-grid {
+    columns: 1;
+  }
+}
+
+/* ---------- Footer bar (inner pages) ---------- */
+.footer-bar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 40;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  background: linear-gradient(0deg, rgb(0 0 0 / 0.92), rgb(0 0 0 / 0.75));
+  backdrop-filter: blur(14px);
+  font-size: clamp(13px, 0.95vw, 17px);
+  color: rgb(255 255 255 / 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.6s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo),
+    visibility 0s linear 0.6s;
+}
+.footer-bar[data-shown] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.6s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo),
+    visibility 0s;
+}
+.footer-bar ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px clamp(20px, 4.2vw, 80px);
+  padding: clamp(14px, 1.6vw, 30px) 16px;
+}
+.footer-bar a,
+.footer-bar button {
+  transition: color 0.25s;
+  cursor: pointer;
+}
+.footer-bar a:hover,
+.footer-bar button:hover,
+.footer-bar a:focus-visible,
+.footer-bar button:focus-visible,
+.footer-bar button[aria-expanded="true"] {
+  color: #fff;
+}
+.footer-bar .dropup {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 6px;
+  min-width: 150px;
+  padding: 6px;
+  border-radius: 8px;
+  background: #1c1c1c;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    translate 0.4s var(--ease-out-expo),
+    visibility 0s linear 0.3s;
+}
+.footer-bar .dropup[data-open] {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+  transition:
+    opacity 0.3s,
+    translate 0.4s var(--ease-out-expo),
+    visibility 0s;
+}
+.footer-bar .dropup a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.7);
+}
+.footer-bar .dropup a:hover {
+  background: #0b0b0b;
+}
+@media (max-width: 767px) {
+  .footer-bar ul {
+    gap: 6px 18px;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Header hides on scroll down (inner pages) ---------- */
+[data-header] {
+  transition: transform 0.6s var(--ease-out-expo);
+}
+[data-header][data-hidden] {
+  transform: translateY(calc(-100% - 24px));
+}

@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <noscript>
-          <style>{`[data-hero] [data-line],[data-hero] [data-orb],[data-hero] [data-horizon],[data-pill]{opacity:1!important}`}</style>
+          <style>{`[data-hero] [data-line],[data-orb-entry],[data-hero] [data-horizon],[data-pill],[data-card],[data-sortbar]{opacity:1!important;visibility:visible!important}`}</style>
         </noscript>
         <SmoothScroll />
         <Header />
