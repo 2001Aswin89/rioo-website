@@ -193,8 +193,9 @@ html[data-intro="done"] [data-preloader] {
 .noise {
   background-image: url("/images/noise.png");
   background-size: 160px 160px;
-  opacity: 0.06;
-  mix-blend-mode: overlay;
+  /* plain blending (not mix-blend-mode: overlay): blending a full-screen layer on every scroll frame
+     was one of the main causes of dropped frames */
+  opacity: 0.035;
 }
 
 /* ---------- Footer orb glow (breathes, shifts and swirls in a seamless loop) ---------- */
@@ -308,7 +309,9 @@ html[data-intro="done"] [data-preloader] {
 [data-stage] {
   --orb-d: 82.8vw;
   --orb-top: 29.2svh;
-  --ring-r: calc(var(--orb-d) * 0.43);
+  /* ring radius follows the width (Figma) but is capped by the height, so on short wide screens
+     (1366x768, 1920x1080) the front cards don't run into the pill */
+  --ring-r: min(calc(var(--orb-d) * 0.43), 50svh);
   --ring-y: 57svh;
 }
 @media (max-width: 767px) {

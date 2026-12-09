@@ -175,6 +175,27 @@ export default function FixedPill({ panels }: { panels?: Record<Mode, PanelItem[
     { scope: root, dependencies: [shown] },
   );
 
+  // Leaving the page (a nav link) while the panel is open: undo everything it changed outside itself,
+  // or the next page would stay scroll-locked and the headline would come back hidden.
+  const openRef = useRef(false);
+  useEffect(() => {
+    openRef.current = mode !== null;
+  }, [mode]);
+  useEffect(() => {
+    // React may keep this page alive in the background and show it again on Back/Forward:
+    // always come back with the panel closed
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resetting UI state after the page is shown again
+    setMode(null);
+    return () => {
+      tl.current?.kill();
+      tl.current = null;
+      if (openRef.current) unlockScroll();
+      gsap.set("[data-panel]", { visibility: "hidden", clearProps: "clipPath" });
+      gsap.set("[data-panel-backdrop]", { autoAlpha: 0 });
+      gsap.set("[data-hero] h1 > span", { clearProps: "opacity,visibility,transform" });
+    };
+  }, []);
+
   // Esc closes; Tab stays inside the panel while it's open
   useEffect(() => {
     if (!mode) return;
