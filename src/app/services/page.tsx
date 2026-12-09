@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import InnerPage from "@/components/layout/InnerPage";
+import StatCards from "@/components/layout/StatCards";
+import { CATEGORIES, INDUSTRIES } from "@/lib/categories";
 import { getProjects } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Services — RIOO", description: "Seven ways RIOO helps brands find their own unique voice." };
@@ -23,6 +25,15 @@ export default async function ServicesPage() {
     const list = projects.filter((p) => p.category === category);
     return (list.find((p) => p.featured) ?? list[0])?.image;
   };
+
+  const brands = new Set(projects.map((p) => p.client.split(" x ")[0].trim())).size;
+  const stats = [
+    { value: projects.length, label: "Projects", line: "Featured in this portfolio" },
+    { value: brands, label: "Brands", line: "From founders to household names" },
+    { value: INDUSTRIES.length, label: "Industries", line: "Real estate to healthcare to sport" },
+    { value: SERVICES.length, label: "Services", line: "Strategy through to production" },
+    { value: CATEGORIES.length, label: "Formats", line: "Films, socials, brands, web and more" },
+  ];
 
   return (
     <InnerPage title={["Seven ways we help brands", "find their own unique"]}>
@@ -49,6 +60,17 @@ export default async function ServicesPage() {
           );
         })}
       </ol>
+
+      <section className="impact">
+        <h2 className="impact-title">
+          <span className="block overflow-hidden">
+            <span data-mask-line className="block">
+              RIOO in numbers
+            </span>
+          </span>
+        </h2>
+        <StatCards stats={stats} />
+      </section>
     </InnerPage>
   );
 }

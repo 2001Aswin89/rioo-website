@@ -17,6 +17,10 @@ create table if not exists public.projects (
   featured    boolean not null default false,   -- shown on the Home card ring
   sort_order  integer not null default 0,
   published   boolean not null default true,    -- untick to hide a project without deleting it
+  services    text[] not null default '{}',     -- case-study page: "services rendered" tags
+  strategy    text not null default '',         -- case-study page rows: Strategy / Our Approach / The Result
+  approach    text,
+  result      text,
   created_at  timestamptz not null default now()
 );
 
@@ -35,6 +39,12 @@ create table if not exists public.clients (
   published   boolean not null default true,
   created_at  timestamptz not null default now()
 );
+
+-- ---------- Table privileges ----------
+-- New Supabase projects don't expose new tables to the API roles automatically, so grant read access.
+-- (Row Level Security below still decides WHICH rows they can read.)
+grant usage on schema public to anon, authenticated;
+grant select on public.projects, public.clients to anon, authenticated;
 
 -- ---------- Row Level Security ----------
 -- The website only READS published rows with the public (publishable/anon) key.

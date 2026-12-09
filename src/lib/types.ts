@@ -20,6 +20,11 @@ export type Project = {
   height: number;
   featured: boolean;
   sort_order: number;
+  // case-study page (/work/[category]/[slug]); text from RIOO's company profile
+  services: string[]; // "services rendered" tags
+  strategy: string;
+  approach: string | null;
+  result: string | null; // only when the profile states an outcome
 };
 
 export type Client = {

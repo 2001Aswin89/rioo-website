@@ -33,7 +33,8 @@ async function fromSupabase<T>(table: string, query: string): Promise<T[] | null
     if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
     return (await res.json()) as T[];
   } catch (err) {
-    console.error(`[data] Supabase "${table}" failed, using local data:`, err);
+    // a warning, not an error: the site keeps working on the local data
+    console.warn(`[data] Supabase "${table}" unavailable, using local data:`, err instanceof Error ? err.message : err);
     return null;
   }
 }
@@ -46,7 +47,7 @@ export async function getProjects(): Promise<Project[]> {
   cacheTag("projects");
   const rows = await fromSupabase<Project>(
     "projects",
-    "select=slug,title,client,category,industry,description,image,width,height,featured,sort_order&published=eq.true&order=sort_order.asc",
+    "select=slug,title,client,category,industry,description,image,width,height,featured,sort_order,services,strategy,approach,result&published=eq.true&order=sort_order.asc",
   );
   return rows?.length ? rows : byOrder(localProjects as Project[]);
 }
@@ -64,4 +65,8 @@ export async function getClients(): Promise<Client[]> {
     "select=slug,name,url,description,logo,logo_width,logo_height,sort_order&published=eq.true&order=sort_order.asc",
   );
   return rows?.length ? rows : byOrder(localClients as Client[]);
+}
+
+export async function getProject(slug: string): Promise<Project | undefined> {
+  return (await getProjects()).find((p) => p.slug === slug);
 }
