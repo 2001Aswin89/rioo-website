@@ -20,6 +20,11 @@ export default function Header() {
   // close the mobile menu whenever the route changes
   useEffect(() => setMenuOpen(false), [pathname]);
 
+  // tell the rest of the page the menu is open (CSS hides the pill; Lenis stops scrolling behind it)
+  useEffect(() => {
+    document.documentElement.dataset.menu = menuOpen ? "open" : "closed";
+  }, [menuOpen]);
+
   return (
     <header
       data-header
@@ -64,7 +69,7 @@ export default function Header() {
       {/* Mobile full-screen menu */}
       <div
         id="mobile-menu"
-        className={`fixed inset-0 top-[calc(100%+0px)] -z-10 h-svh bg-black/95 backdrop-blur-xl transition-opacity duration-500 md:hidden ${
+        className={`fixed inset-0 top-[calc(100%+0px)] -z-10 h-svh bg-black transition-opacity duration-500 md:hidden ${
           menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
