@@ -27,6 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${montserrat.variable} antialiased`}>
       <body>
+        <noscript>
+          <style>{`[data-hero] [data-line],[data-hero] [data-orb],[data-hero] [data-horizon],[data-pill]{opacity:1!important}`}</style>
+        </noscript>
         <SmoothScroll />
         <Header />
         {children}

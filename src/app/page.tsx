@@ -1,20 +1,21 @@
 import FixedPill from "@/components/layout/FixedPill";
+import Hero from "@/components/home/Hero";
 
 /*
-  Temporary scaffold: one full-screen block per Home scene,
-  so we can check the header, smooth scroll and the fixed pill.
-  Each block gets replaced by the real section in its own feature branch.
+  Home = full-screen scenes with the header and pill fixed on top.
+  Hero is real; the other blocks are placeholders until their feature branches.
 */
-const SCENES = ["Hero", "Cards", "Clients", "Footer"];
+const PLACEHOLDERS = ["Cards", "Clients", "Footer"];
 
 export default function Home() {
   return (
     <main>
-      {SCENES.map((scene, i) => (
+      <Hero />
+      {PLACEHOLDERS.map((scene, i) => (
         <section
           key={scene}
-          className="flex h-svh items-center justify-center border-b border-white/10"
-          style={{ background: `hsl(0 0% ${4 + i * 3}%)` }}
+          className="flex h-svh items-center justify-center border-t border-white/10"
+          style={{ background: `hsl(0 0% ${5 + i * 3}%)` }}
         >
           <h2 className="text-hero font-light">{scene}</h2>
         </section>
