@@ -15,7 +15,7 @@ import { lockScroll, unlockScroll } from "@/lib/lenis";
      diagonal (slow -> fast -> soft landing), scaling from its top-left corner. Only one logo on screen.
   4. NAV FADES IN: nav items fade in and drop into place left -> right. Then unlock scroll.
 
-  Extras: plays once per browser session, "Skip intro" button + Esc key, skipped for reduced motion,
+  Extras: plays once per browser session, Esc key skips (keyboard accessibility), skipped for reduced motion,
   and falls back straight to the logo if the video can't autoplay.
 */
 
@@ -30,7 +30,6 @@ export default function Preloader() {
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const logo = useRef<HTMLImageElement>(null);
-  const skip = useRef<HTMLButtonElement>(null);
   const started = useRef(false);
 
   function finish() {
@@ -69,7 +68,7 @@ export default function Preloader() {
     gsap.set(l, { left, top, width: w, height: h, x: 0, y: 0, scale: 1, transformOrigin: "0 0" });
 
     const tl = gsap.timeline({ onComplete: finish });
-    tl.to(skip.current, { autoAlpha: 0, duration: 0.2 }, 0)
+    tl
       // 2. invisible swap: SVG logo fades in over the video's logo, then the video is hidden
       .to(l, { autoAlpha: 1, duration: early ? 0.4 : 0.15, ease: "none" }, 0)
       .to(v, { autoAlpha: 0, duration: early ? 0.4 : 0.01 }, early ? 0 : ">")
@@ -121,7 +120,6 @@ export default function Preloader() {
       if (e.key === "Escape") handoff(true);
     };
     window.addEventListener("keydown", onKey);
-    gsap.fromTo(skip.current, { autoAlpha: 0 }, { autoAlpha: 1, delay: 1.5, duration: 0.6 });
 
     return () => {
       window.clearTimeout(fallback);
@@ -147,14 +145,6 @@ export default function Preloader() {
       />
       {/* eslint-disable-next-line @next/next/no-img-element -- needs to be a plain element GSAP can move freely */}
       <img ref={logo} src="/images/rioo-logo.svg" alt="" aria-hidden="true" className="invisible fixed left-0 top-0 opacity-0" />
-      <button
-        ref={skip}
-        type="button"
-        onClick={() => handoff(true)}
-        className="invisible absolute bottom-6 right-6 text-[13px] tracking-wide text-white/60 opacity-0 transition-colors hover:text-white"
-      >
-        Skip intro
-      </button>
     </div>
   );
 }
