@@ -391,3 +391,156 @@ html[data-intro="done"] [data-preloader] {
   background: linear-gradient(180deg, rgb(210 215 225 / 0.32), rgb(90 95 110 / 0.14) 45%, rgb(20 22 28 / 0.28));
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
 }
+
+/* ---------- Clients wheel ---------- */
+/* Figma CLIENTS frame (1728 wide): apex of the curve at x 24.2%, y 53.3%; names step 10deg on a ~31.5vw
+   radius; logo centred at 50%; paragraph from x 64.3%, ~31.5vw wide. */
+.clients {
+  --apex-x: 24.2vw;
+  --apex-y: 53.3svh;
+  --wheel-r: 31.5vw;
+  background: linear-gradient(180deg, #1f1f1f 0%, #0d0d0d 55%, #030303 100%);
+}
+.clients-label {
+  position: absolute;
+  left: 5.1vw;
+  top: var(--apex-y);
+  transform: translateY(-50%);
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.clients-wheel {
+  position: absolute;
+  inset: 0;
+  /* names fade out toward the top and bottom edges */
+  mask-image: linear-gradient(180deg, transparent 4%, #000 26%, #000 78%, transparent 97%);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+[data-dragging] .clients-wheel {
+  cursor: grabbing;
+}
+.clients-name {
+  position: absolute;
+  /* the circle's centre: left of the apex by one radius */
+  left: calc(var(--apex-x) - var(--wheel-r));
+  top: var(--apex-y);
+  transform-origin: 0 0;
+  white-space: nowrap;
+  font-size: var(--text-client);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.72);
+  text-shadow: 0 0 16px rgb(255 255 255 / 0.35);
+  transition:
+    color 0.4s var(--ease-out-expo),
+    font-weight 0.4s var(--ease-out-expo);
+  will-change: transform, opacity;
+  cursor: inherit;
+}
+.clients-name[data-active] {
+  color: #fff;
+  font-weight: 500;
+  text-shadow: none;
+}
+.clients-name:hover {
+  color: rgb(255 255 255 / 0.85);
+}
+.clients-logo,
+.clients-copy {
+  position: absolute;
+  top: var(--apex-y);
+  transform: translateY(-50%);
+}
+.clients-logo {
+  left: 50%;
+  width: 12vw;
+  height: 7vw;
+  margin-left: -6vw;
+}
+.clients-logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.clients-copy {
+  left: 64.3vw;
+  width: 31.5vw;
+  display: grid;
+}
+.clients-copy p {
+  grid-area: 1 / 1; /* stack all paragraphs in one cell; the tallest sets the height */
+  align-self: center;
+  font-size: var(--text-body);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.clients-copy a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+/* one quick crossfade between clients */
+.clients-logo img,
+.clients-copy p {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s var(--ease-out-expo),
+    visibility 0s linear 0.35s;
+}
+.clients-logo img[data-on],
+.clients-copy p[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.45s ease 0.12s,
+    transform 0.6s var(--ease-out-expo) 0.12s,
+    visibility 0s;
+}
+@media (max-width: 767px) {
+  .clients {
+    --apex-x: 7vw;
+    --apex-y: 40svh;
+    --wheel-r: 62vw;
+  }
+  .clients-label {
+    top: 15svh;
+    left: 7vw;
+    transform: none;
+  }
+  .clients-name {
+    font-size: clamp(26px, 7.4vw, 34px);
+  }
+  .clients-wheel {
+    mask-image: linear-gradient(180deg, transparent 18%, #000 28%, #000 52%, transparent 62%);
+  }
+  .clients-logo {
+    left: 7vw;
+    top: 63svh;
+    width: 34vw;
+    height: 13vw;
+    margin-left: 0;
+    transform: none;
+  }
+  .clients-logo img {
+    object-position: left center;
+  }
+  .clients-copy {
+    left: 7vw;
+    top: 71svh;
+    width: 86vw;
+    transform: none;
+  }
+  .clients-copy p {
+    align-self: start;
+  }
+}
