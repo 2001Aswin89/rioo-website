@@ -158,3 +158,17 @@ html.lenis body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Hero: hidden before the entry animation runs (avoids a flash on load) ---------- */
+[data-hero] [data-line],
+[data-hero] [data-orb],
+[data-hero] [data-horizon],
+[data-pill] {
+  opacity: 0;
+}
+
+/* ---------- Mobile menu open: hide the pill behind it ---------- */
+html[data-menu="open"] [data-pill] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
