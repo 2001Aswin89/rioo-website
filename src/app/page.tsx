@@ -1,5 +1,6 @@
 import FixedPill from "@/components/layout/FixedPill";
 import Hero from "@/components/home/Hero";
+import Preloader from "@/components/home/Preloader";
 
 /*
   Home = full-screen scenes with the header and pill fixed on top.
@@ -10,6 +11,7 @@ const PLACEHOLDERS = ["Cards", "Clients", "Footer"];
 export default function Home() {
   return (
     <main>
+      <Preloader />
       <Hero />
       {PLACEHOLDERS.map((scene, i) => (
         <section

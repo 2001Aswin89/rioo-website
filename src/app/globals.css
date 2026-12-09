@@ -172,3 +172,15 @@ html[data-menu="open"] [data-pill] {
   opacity: 0 !important;
   visibility: hidden !important;
 }
+
+/* ---------- Preloader ---------- */
+/* while the intro plays, the header logo and nav are hidden (only one logo on screen) */
+html[data-intro="playing"] [data-header-logo],
+html[data-intro="playing"] [data-nav-item],
+html[data-intro="playing"] [data-menu-button] {
+  opacity: 0;
+}
+/* returning visitors / reduced motion: never paint the overlay */
+html[data-intro="done"] [data-preloader] {
+  display: none;
+}

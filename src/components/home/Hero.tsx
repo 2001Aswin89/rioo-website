@@ -56,7 +56,7 @@ export default function Hero() {
 
           // Wait for the preloader if there is one; otherwise play right away.
           const play = () => tl.play();
-          if (document.querySelector("[data-preloader]")) {
+          if (document.documentElement.dataset.intro === "playing") {
             window.addEventListener("rioo:preloader-done", play, { once: true });
           } else {
             play();
