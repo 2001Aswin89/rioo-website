@@ -5,13 +5,21 @@ import { readFileSync, writeFileSync } from "node:fs";
 const projects = JSON.parse(readFileSync("src/data/projects.json", "utf8"));
 const clients = JSON.parse(readFileSync("src/data/clients.json", "utf8"));
 
-const q = (v) => (v === null || v === undefined ? "null" : typeof v === "string" ? `'${v.replaceAll("'", "''")}'` : String(v));
+const str = (v) => `'${v.replaceAll("'", "''")}'`;
+const q = (v) =>
+  v === null || v === undefined
+    ? "null"
+    : Array.isArray(v)
+      ? (v.length ? `array[${v.map(str).join(", ")}]` : "'{}'") + "::text[]"
+      : typeof v === "string"
+        ? str(v)
+        : String(v);
 const rows = (list, cols) => list.map((r) => `  (${cols.map((c) => q(r[c])).join(", ")})`).join(",\n");
 const upsert = (table, list, cols) =>
   `insert into public.${table} (${cols.join(", ")}) values\n${rows(list, cols)}\n` +
   `on conflict (slug) do update set ${cols.filter((c) => c !== "slug").map((c) => `${c} = excluded.${c}`).join(", ")};\n`;
 
-const pCols = ["slug", "title", "client", "category", "industry", "description", "image", "width", "height", "featured", "sort_order"];
+const pCols = ["slug", "title", "client", "category", "industry", "description", "image", "width", "height", "featured", "sort_order", "services", "strategy", "approach", "result"];
 const cCols = ["slug", "name", "url", "description", "logo", "logo_width", "logo_height", "sort_order"];
 
 writeFileSync(
