@@ -24,6 +24,7 @@ export default function Hero() {
       const q = gsap.utils.selector(root);
       const pill = document.querySelector("[data-pill]");
       const sheen = document.querySelector("[data-pill-sheen]");
+      const orbEntry = document.querySelector("[data-orb-entry]"); // lives in HomeStage, outside this section
       const blur = root.current?.querySelector("#hero-hblur feGaussianBlur");
 
       const mm = gsap.matchMedia();
@@ -32,7 +33,7 @@ export default function Hero() {
         (ctx) => {
           // Reduced motion: just show everything, no movement.
           if (ctx.conditions?.reduce) {
-            gsap.set([q("[data-line]"), q("[data-orb]"), q("[data-horizon]"), pill], { autoAlpha: 1 });
+            gsap.set([q("[data-line]"), orbEntry, q("[data-horizon]"), pill], { autoAlpha: 1 });
             return;
           }
 
@@ -48,8 +49,8 @@ export default function Hero() {
             // 3. pill rises in, then the chrome highlight sweeps left -> right once
             .fromTo(pill, { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.3 }, 0.8)
             .fromTo(sheen, { backgroundPosition: "120% 0" }, { backgroundPosition: "-30% 0", duration: 1.5, ease: "power2.inOut" }, 1.25)
-            // 4. orb rises into its peek position
-            .fromTo(q("[data-orb]"), { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.5 }, 1.35);
+            // 4. orb rises into its peek position (the orb itself lives in HomeStage)
+            .fromTo(orbEntry, { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.5 }, 1.35);
 
           // horizontal motion blur clears as the horizon sharpens
           if (blur) tl.fromTo(blur, { attr: { stdDeviation: "60 0" } }, { attr: { stdDeviation: "0 0" }, duration: 2 }, 0);
@@ -101,13 +102,6 @@ export default function Hero() {
         </span>
       </h1>
 
-      {/* Small dark-blue orb peeking up from the bottom edge, centered under the pill.
-          Outer div positions it (57% of it sits below the screen edge); inner div is what GSAP animates. */}
-      <div className="absolute inset-x-0 bottom-0 mx-auto aspect-[1557/1010] w-[clamp(96px,7.64vw,170px)] translate-y-[57%]">
-        <div data-orb className="relative h-full w-full">
-          <Image src="/images/orb.png" alt="" fill sizes="170px" className="object-contain" />
-        </div>
-      </div>
     </section>
   );
 }

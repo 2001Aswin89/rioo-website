@@ -162,7 +162,7 @@ html.lenis body {
 
 /* ---------- Hero: hidden before the entry animation runs (avoids a flash on load) ---------- */
 [data-hero] [data-line],
-[data-hero] [data-orb],
+[data-orb-entry],
 [data-hero] [data-horizon],
 [data-pill] {
   opacity: 0;
@@ -297,4 +297,97 @@ html[data-intro="done"] [data-preloader] {
   .glow-blob {
     animation: none !important;
   }
+}
+
+/* ---------- Orb (Hero -> Cards) ---------- */
+/* Final size/position = Figma frame 13: a 1431px circle (82.8% of a 1728px screen), top at 29.2% of the
+   screen height. The texture mapping matches Figma's image 33 inside the circle mask. */
+[data-stage] {
+  --orb-d: 82.8vw;
+  --orb-top: 29.2svh;
+  --ring-r: calc(var(--orb-d) * 0.43);
+  --ring-y: 57svh;
+}
+@media (max-width: 767px) {
+  [data-stage] {
+    --orb-d: 150vw;
+    --orb-top: 30svh;
+    --ring-r: 56vw; /* narrower ring so ~3 cards fit across a phone */
+    --ring-y: 58svh;
+  }
+}
+.orb {
+  position: absolute;
+  left: 50%;
+  top: var(--orb-top);
+  width: var(--orb-d);
+  height: var(--orb-d);
+  margin-left: calc(var(--orb-d) / -2);
+  border-radius: 9999px;
+  overflow: hidden;
+  transform-origin: 50% 0;
+  background-color: #171c26;
+  background-image:
+    radial-gradient(circle at 50% 22%, transparent 48%, rgb(0 0 0 / 0.5) 100%),
+    url("/images/orb.png");
+  background-repeat: no-repeat;
+  background-size:
+    100% 100%,
+    calc(var(--orb-d) * 1.403) calc(var(--orb-d) * 0.91);
+  background-position:
+    0 0,
+    calc(var(--orb-d) * -0.182) calc(var(--orb-d) * -0.348);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  will-change: transform;
+}
+
+/* ---------- 3D card ring ---------- */
+.ring-scene {
+  /* a long lens keeps the front cards from ballooning (Figma's front card is barely larger than its neighbours) */
+  perspective: 2800px;
+  perspective-origin: 50% 42%;
+}
+.ring-world {
+  position: absolute;
+  left: 50%;
+  top: var(--ring-y);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.ring-spinner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.ring-card {
+  /* card width fills its slice of the ring: 2 * r * tan(180deg / 10 cards) * 0.94 */
+  --card-w: calc(var(--ring-r) * 0.6);
+  position: absolute;
+  left: calc(var(--card-w) / -2);
+  top: calc(var(--card-w) * -0.26);
+  width: var(--card-w);
+  height: calc(var(--card-w) * 0.52);
+  margin: 0;
+  transform-style: preserve-3d;
+  /* no will-change here: the ring grows from 0.32x, and a promoted layer would stay rasterised small (blurry) */
+}
+.ring-card-face,
+.ring-card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--card-w) * 0.03);
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.ring-card-face {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 20px 40px rgb(0 0 0 / 0.45);
+}
+/* the far side of the ring: a dark glossy band (seen from behind) */
+.ring-card-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, rgb(210 215 225 / 0.32), rgb(90 95 110 / 0.14) 45%, rgb(20 22 28 / 0.28));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
 }
