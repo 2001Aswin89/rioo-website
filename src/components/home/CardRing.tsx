@@ -86,8 +86,18 @@ export function useRingDriver(active: boolean, stageRef: React.RefObject<HTMLEle
     const lastFront: boolean[] = [];
     let lastGhost = -1;
 
+    let last = "";
     const render = () => {
       const s = state.current;
+      // nothing moved since the last frame -> no DOM writes at all
+      const key = `${s.spin.toFixed(3)}|${s.tilt}|${s.scale}|${s.alpha}|${s.ghost}`;
+      if (key === last) return;
+      last = key;
+      // while the ring is fully transparent, take it out of rendering completely (3D layers cost
+      // compositing work even at opacity 0, which made the orb's scroll growth stutter)
+      const shown = s.alpha > 0.001;
+      layers.forEach((l) => (l.style.visibility = shown ? "visible" : "hidden"));
+      if (!shown) return;
       const worldT = `rotateX(${s.tilt}deg) scale3d(${s.scale}, ${s.scale}, ${s.scale})`;
       const spinT = `rotateY(${s.spin}deg)`;
       worlds.forEach((w) => (w.style.transform = worldT));
