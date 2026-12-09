@@ -31,8 +31,8 @@ export default function Header() {
       className="fixed inset-x-0 top-[18px] z-50 flex h-[clamp(56px,4.17vw,80px)] items-center bg-black/10 px-[clamp(16px,2.66vw,56px)] backdrop-blur-[22px]"
     >
       {/* Logo (top left). data-header-logo is the landing spot for the preloader logo. */}
-      <Link href="/" aria-label="RIOO home" data-header-logo className="relative block h-[clamp(32px,2.55vw,48px)] aspect-[824/514]">
-        <Image src="/images/rioo-logo.png" alt="RIOO" fill sizes="80px" priority className="object-contain" />
+      <Link href="/" aria-label="RIOO home" data-header-logo className="relative block aspect-[368/135.5] w-[clamp(64px,4.4vw,84px)]">
+        <Image src="/images/rioo-logo.svg" alt="RIOO" fill priority unoptimized className="object-contain" />
       </Link>
 
       {/* Desktop nav: centered */}
@@ -58,6 +58,7 @@ export default function Header() {
       {/* Mobile menu button */}
       <button
         type="button"
+        data-menu-button
         className="ml-auto text-nav md:hidden"
         aria-expanded={menuOpen}
         aria-controls="mobile-menu"

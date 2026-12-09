@@ -25,7 +25,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${montserrat.variable} antialiased`}>
+    <html lang="en" className={`${montserrat.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Runs before the first paint: if the intro was already seen this session (or the user prefers
+            reduced motion), mark it done so the preloader overlay is never painted. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if((sessionStorage.getItem("rioo-intro-seen")==="1"&&!/[?&]intro/.test(location.search))||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="done"}catch(e){}`,
+          }}
+        />
+      </head>
       <body>
         <noscript>
           <style>{`[data-hero] [data-line],[data-hero] [data-orb],[data-hero] [data-horizon],[data-pill]{opacity:1!important}`}</style>

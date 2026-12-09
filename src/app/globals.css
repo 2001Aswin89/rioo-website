@@ -132,6 +132,7 @@ html.lenis body {
 
 /* ---------- Pill links: light -> bold on hover, caret lifts ---------- */
 .pill-link {
+  cursor: pointer;
   font-weight: 300;
   transition: font-weight 0.25s var(--ease-out-expo);
 }
@@ -171,4 +172,16 @@ html.lenis body {
 html[data-menu="open"] [data-pill] {
   opacity: 0 !important;
   visibility: hidden !important;
+}
+
+/* ---------- Preloader ---------- */
+/* while the intro plays, the header logo and nav are hidden (only one logo on screen) */
+html[data-intro="playing"] [data-header-logo],
+html[data-intro="playing"] [data-nav-item],
+html[data-intro="playing"] [data-menu-button] {
+  opacity: 0;
+}
+/* returning visitors / reduced motion: never paint the overlay */
+html[data-intro="done"] [data-preloader] {
+  display: none;
 }
