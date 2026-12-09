@@ -1,11 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, Flip } from "@/lib/gsap";
 import { scrollToY } from "@/lib/lenis";
 import { CATEGORIES, categoryLabel, industryLabel } from "@/lib/categories";
 import type { Project } from "@/lib/types";
+import { FLIP_KEY } from "@/lib/flip";
 
 /*
   WORK PAGE GRID (Figma "WORK SECTION" + notes)
@@ -54,6 +57,25 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
   const flipState = useRef<Flip.FlipState | null>(null);
   const revealed = useRef(new Set<string>());
   const busy = useRef(false);
+  const router = useRouter();
+
+  // open a case study: remember where the card was (the case page FLIPs its main media from there),
+  // quickly fade the rest of the grid out, then navigate
+  const openCase = (e: React.MouseEvent<HTMLAnchorElement>, p: Project) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    const card = e.currentTarget.closest<HTMLElement>("[data-card]")!;
+    const r = card.getBoundingClientRect();
+    try {
+      sessionStorage.setItem(FLIP_KEY, JSON.stringify({ slug: p.slug, rect: { x: r.left, y: r.top, w: r.width, h: r.height } }));
+    } catch {}
+    const href = `/work/${p.category}/${p.slug}`;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return router.push(href);
+    const others = gsap.utils.toArray<HTMLElement>("[data-card], [data-sortbar]", root.current).filter((c) => c !== card);
+    gsap.killTweensOf(others); // stop any reveal still running, or it would fade them back in
+    gsap.to(others, { autoAlpha: 0, duration: 0.3, ease: "power1.out" });
+    gsap.to(card, { autoAlpha: 0, duration: 0.25, delay: 0.1, onComplete: () => router.push(href) });
+  };
 
   const visible = useMemo(() => projects.filter((p) => matches(p, filter)), [projects, filter]);
   const columns = useMemo(() => toColumns(visible, 3), [visible]);
@@ -295,8 +317,12 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
                 data-flip-id={p.slug}
                 className="work-card"
                 style={{ "--r": ratioOf(p) } as React.CSSProperties}
-                tabIndex={0}
               >
+                <Link href={`/work/${p.category}/${p.slug}`} className="work-card-link" onClick={(e) => openCase(e, p)} prefetch={false}>
+                  <span className="sr-only">
+                    {p.client}: {p.title}
+                  </span>
+                </Link>
                 <Image
                   src={p.image}
                   alt={`${p.client}: ${p.title}`}

@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { setLenis } from "@/lib/lenis";
+import { getLenis, setLenis } from "@/lib/lenis";
 
 /*
   Smooth scrolling with Lenis, driven by GSAP's ticker so Lenis and ScrollTrigger
@@ -11,6 +12,16 @@ import { setLenis } from "@/lib/lenis";
   Skipped completely for users who prefer reduced motion.
 */
 export default function SmoothScroll() {
+  const pathname = usePathname();
+
+  // on every page change: start the new page at the top and re-measure scroll animations.
+  // (Next resets the window scroll, but Lenis keeps its own target, so tell it too.)
+  useEffect(() => {
+    getLenis()?.scrollTo(0, { immediate: true, force: true });
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
+  }, [pathname]);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
