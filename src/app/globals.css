@@ -132,8 +132,22 @@ html.lenis body {
 
 /* ---------- Pill links: light -> bold on hover, caret lifts ---------- */
 .pill-link {
+  display: inline-grid;
+  justify-items: center;
   font-weight: 300;
   transition: font-weight 0.25s var(--ease-out-expo);
+}
+/* invisible bold copy of the label: reserves the bold width so nothing shifts on hover */
+.pill-link > .pill-word,
+.pill-link::after {
+  grid-area: 1 / 1;
+}
+.pill-link::after {
+  content: attr(data-label);
+  font-weight: 600;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
 }
 .pill-link .caret {
   display: inline-block;
