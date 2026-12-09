@@ -1,0 +1,172 @@
+[
+  {
+    "slug": "marks-and-spencer",
+    "name": "Marks and Spencer",
+    "url": "https://www.marksandspencer.in",
+    "description": "is a British retailer of clothing, home and food. With RIOO it ran a winter collection campaign film featuring Sunil Chhetri.",
+    "logo": "/clients/marks-and-spencer.webp",
+    "logo_width": 370,
+    "logo_height": 141,
+    "sort_order": 1
+  },
+  {
+    "slug": "cafe-stone",
+    "name": "Cafe Stone",
+    "url": null,
+    "description": "is a café set in a colonial-era building in Bengaluru. RIOO shaped its visual identity and runs its social media and performance campaigns.",
+    "logo": "/clients/cafe-stone.webp",
+    "logo_width": 236,
+    "logo_height": 240,
+    "sort_order": 2
+  },
+  {
+    "slug": "nova-ivf",
+    "name": "Nova IVF",
+    "url": "https://www.novaivffertility.com",
+    "description": "is one of India's largest fertility clinic networks. RIOO created a YouTube performance series that makes the IVF journey more human and accessible.",
+    "logo": "/clients/nova-ivf.webp",
+    "logo_width": 389,
+    "logo_height": 131,
+    "sort_order": 3
+  },
+  {
+    "slug": "dentsu",
+    "name": "Dentsu",
+    "url": "https://www.dentsu.com",
+    "description": "is a global marketing and advertising network. With CRIF, RIOO produced a podcast series featuring the MD of Ujjivan Small Finance Bank.",
+    "logo": "/clients/dentsu.webp",
+    "logo_width": 380,
+    "logo_height": 82,
+    "sort_order": 4
+  },
+  {
+    "slug": "redbus",
+    "name": "RedBus",
+    "url": "https://www.redbus.in",
+    "description": "is the world's largest online bus ticket booking platform. It connects travelers with thousands of private and government bus operators.",
+    "logo": "/clients/redbus.webp",
+    "logo_width": 368,
+    "logo_height": 240,
+    "sort_order": 5
+  },
+  {
+    "slug": "luft",
+    "name": "Luft",
+    "url": null,
+    "description": "makes clean-air fans and appliances with a minimal design language. RIOO built its website and a brand film that echoes that clean aesthetic.",
+    "logo": "/clients/luft.webp",
+    "logo_width": 232,
+    "logo_height": 240,
+    "sort_order": 6
+  },
+  {
+    "slug": "klutch",
+    "name": "Klutch Klub",
+    "url": null,
+    "description": "is a high-energy sports arena in Bengaluru. RIOO built its brand identity from day one and runs its social content.",
+    "logo": "/clients/klutch.webp",
+    "logo_width": 205,
+    "logo_height": 240,
+    "sort_order": 7
+  },
+  {
+    "slug": "fossil",
+    "name": "Fossil",
+    "url": "https://www.fossil.com",
+    "description": "is an American fashion and lifestyle brand known for watches, leather goods and accessories.",
+    "logo": "/clients/fossil.webp",
+    "logo_width": 393,
+    "logo_height": 77,
+    "sort_order": 8
+  },
+  {
+    "slug": "town-bus",
+    "name": "Town Bus Snacks",
+    "url": null,
+    "description": "is an Indian snack brand and an official snacks partner of Royal Challengers Bengaluru.",
+    "logo": "/clients/town-bus.webp",
+    "logo_width": 418,
+    "logo_height": 231,
+    "sort_order": 9
+  },
+  {
+    "slug": "kava-life",
+    "name": "Kava Life",
+    "url": null,
+    "description": "makes Ayurveda-rooted herbal extracts and wellness products. RIOO handles its content strategy, social media and website.",
+    "logo": "/clients/kava-life.webp",
+    "logo_width": 147,
+    "logo_height": 240,
+    "sort_order": 10
+  },
+  {
+    "slug": "amazon",
+    "name": "Amazon",
+    "url": "https://www.amazon.in",
+    "description": "is a global e-commerce and technology company. RIOO made a high-energy sports film with Sunil Chhetri connecting the brand to ambition and drive.",
+    "logo": "/clients/amazon.webp",
+    "logo_width": 396,
+    "logo_height": 120,
+    "sort_order": 11
+  },
+  {
+    "slug": "hsbc",
+    "name": "HSBC",
+    "url": "https://www.hsbc.co.in",
+    "description": "is one of the world's largest banking groups. For HSBC Mutual Funds, RIOO made YouTube ads that explain mutual funds simply.",
+    "logo": "/clients/hsbc.webp",
+    "logo_width": 419,
+    "logo_height": 115,
+    "sort_order": 12
+  },
+  {
+    "slug": "upgrad",
+    "name": "upGrad",
+    "url": "https://www.upgrad.com",
+    "description": "is an Indian online higher-education company. RIOO made a documentary film of real learners' stories and aspirations.",
+    "logo": "/clients/upgrad.webp",
+    "logo_width": 416,
+    "logo_height": 107,
+    "sort_order": 13
+  },
+  {
+    "slug": "oneplus",
+    "name": "OnePlus",
+    "url": "https://www.oneplus.in",
+    "description": "is a consumer technology brand known for its smartphones. RIOO paired Sunil Chhetri's on-ground energy with OnePlus in a performance film.",
+    "logo": "/clients/oneplus.webp",
+    "logo_width": 425,
+    "logo_height": 97,
+    "sort_order": 14
+  },
+  {
+    "slug": "groww",
+    "name": "Groww",
+    "url": "https://groww.in",
+    "description": "is an Indian investing platform for stocks and mutual funds. RIOO ran performance-led ads that simplify investing for first-time investors.",
+    "logo": "/clients/groww.webp",
+    "logo_width": 428,
+    "logo_height": 117,
+    "sort_order": 15
+  },
+  {
+    "slug": "zivame",
+    "name": "Zivame",
+    "url": "https://www.zivame.com",
+    "description": "is an Indian lingerie and intimate-wear brand. For its Grand Lingerie Festival, RIOO filmed doorstep surprises for real customers.",
+    "logo": "/clients/zivame.webp",
+    "logo_width": 418,
+    "logo_height": 81,
+    "sort_order": 16
+  },
+  {
+    "slug": "booch",
+    "name": "Booch",
+    "url": null,
+    "description": "is a kombucha brand, the chill drink. RIOO made a vibrant brand film reflecting its bold, refreshing identity, from concept to final cut.",
+    "logo": "/clients/booch.webp",
+    "logo_width": 374,
+    "logo_height": 240,
+    "sort_order": 17
+  }
+]

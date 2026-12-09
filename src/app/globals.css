@@ -132,6 +132,7 @@ html.lenis body {
 
 /* ---------- Pill links: light -> bold on hover, caret lifts ---------- */
 .pill-link {
+  cursor: pointer;
   font-weight: 300;
   transition: font-weight 0.25s var(--ease-out-expo);
 }
@@ -148,6 +149,9 @@ html.lenis body {
 .pill-link:focus-visible .caret {
   transform: translateY(-3px);
 }
+.pill-link[aria-expanded="true"] .caret {
+  transform: rotate(180deg) translateY(-2px); /* flips upside down while its panel is open */
+}
 
 /* ---------- Reduced motion: turn off non-essential transitions ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -161,7 +165,7 @@ html.lenis body {
 
 /* ---------- Hero: hidden before the entry animation runs (avoids a flash on load) ---------- */
 [data-hero] [data-line],
-[data-hero] [data-orb],
+[data-orb-entry],
 [data-hero] [data-horizon],
 [data-pill] {
   opacity: 0;
@@ -171,4 +175,945 @@ html.lenis body {
 html[data-menu="open"] [data-pill] {
   opacity: 0 !important;
   visibility: hidden !important;
+}
+
+/* ---------- Preloader ---------- */
+/* while the intro plays, the header logo and nav are hidden (only one logo on screen) */
+html[data-intro="playing"] [data-header-logo],
+html[data-intro="playing"] [data-nav-item],
+html[data-intro="playing"] [data-menu-button] {
+  opacity: 0;
+}
+/* returning visitors / reduced motion: never paint the overlay */
+html[data-intro="done"] [data-preloader] {
+  display: none;
+}
+
+/* ---------- Film grain ---------- */
+.noise {
+  background-image: url("/images/noise.png");
+  background-size: 160px 160px;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+}
+
+/* ---------- Footer orb glow (breathes, shifts and swirls in a seamless loop) ---------- */
+.footer-glow {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  margin-inline: auto;
+  width: min(1500px, 95vw);
+  height: 62%;
+  pointer-events: none;
+  /* dome shape that rises from the bottom edge and fades out softly */
+  -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 100%, #000 35%, transparent 72%);
+  mask-image: radial-gradient(ellipse 50% 100% at 50% 100%, #000 35%, transparent 72%);
+  animation: glow-breathe 7s ease-in-out infinite alternate;
+}
+.glow-blob {
+  position: absolute;
+  border-radius: 9999px;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.glow-blob--orange {
+  width: 55%;
+  aspect-ratio: 1;
+  left: 34%;
+  bottom: -32%;
+  background: radial-gradient(circle, #ff8a1f 0%, rgb(255 138 31 / 0) 65%);
+  animation: glow-drift-a 11s ease-in-out infinite alternate;
+}
+.glow-blob--magenta {
+  width: 50%;
+  aspect-ratio: 1;
+  left: 16%;
+  bottom: -30%;
+  background: radial-gradient(circle, #d0249c 0%, rgb(208 36 156 / 0) 65%);
+  animation: glow-drift-b 13s ease-in-out infinite alternate;
+}
+.glow-blob--purple {
+  width: 48%;
+  aspect-ratio: 1;
+  right: 12%;
+  bottom: -30%;
+  background: radial-gradient(circle, #7b2cf0 0%, rgb(123 44 240 / 0) 65%);
+  animation: glow-drift-c 12s ease-in-out infinite alternate;
+}
+.glow-blob--pink {
+  width: 40%;
+  aspect-ratio: 1;
+  left: 38%;
+  bottom: -18%;
+  background: radial-gradient(circle, #ff4f8b 0%, rgb(255 79 139 / 0) 62%);
+  animation: glow-drift-d 9s ease-in-out infinite alternate;
+}
+.glow-blob--core {
+  width: 30%;
+  aspect-ratio: 1;
+  left: 35%;
+  bottom: -20%;
+  background: radial-gradient(circle, rgb(255 214 170 / 0.9) 0%, rgb(255 214 170 / 0) 60%);
+  animation: glow-drift-e 8s ease-in-out infinite alternate;
+}
+@keyframes glow-breathe {
+  0% { transform: scale(1); opacity: 0.85; }
+  100% { transform: scale(1.06); opacity: 1; }
+}
+@keyframes glow-drift-a {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-12%, -6%) scale(1.1); }
+  100% { transform: translate(8%, -2%) scale(0.95); }
+}
+@keyframes glow-drift-b {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18%, -8%) scale(1.12); }
+  100% { transform: translate(28%, 2%) scale(0.92); }
+}
+@keyframes glow-drift-c {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-16%, -10%) scale(1.08); }
+  100% { transform: translate(-26%, 0) scale(1); }
+}
+@keyframes glow-drift-d {
+  0% { transform: translate(0, 0) scale(0.9); }
+  50% { transform: translate(14%, -4%) scale(1.15); }
+  100% { transform: translate(-14%, -6%) scale(1); }
+}
+@keyframes glow-drift-e {
+  0% { transform: translate(0, 0) scale(0.95); opacity: 0.7; }
+  100% { transform: translate(6%, -8%) scale(1.15); opacity: 1; }
+}
+@media (max-width: 767px) {
+  /* wider than the screen on phones, still centred (equal overflow on both sides) */
+  .footer-glow {
+    inset-inline: -30vw;
+    width: auto;
+    margin-inline: 0;
+    height: 46%;
+  }
+}
+/* reduced motion: keep the glow, stop it moving (an infinite loop at 0.01ms would flicker) */
+@media (prefers-reduced-motion: reduce) {
+  .footer-glow,
+  .glow-blob {
+    animation: none !important;
+  }
+}
+
+/* ---------- Orb (Hero -> Cards) ---------- */
+/* Final size/position = Figma frame 13: a 1431px circle (82.8% of a 1728px screen), top at 29.2% of the
+   screen height. The texture mapping matches Figma's image 33 inside the circle mask. */
+[data-stage] {
+  --orb-d: 82.8vw;
+  --orb-top: 29.2svh;
+  --ring-r: calc(var(--orb-d) * 0.43);
+  --ring-y: 57svh;
+}
+@media (max-width: 767px) {
+  [data-stage] {
+    --orb-d: 150vw;
+    --orb-top: 30svh;
+    --ring-r: 56vw; /* narrower ring so ~3 cards fit across a phone */
+    --ring-y: 58svh;
+  }
+}
+.orb {
+  position: absolute;
+  left: 50%;
+  top: var(--orb-top);
+  width: var(--orb-d);
+  height: var(--orb-d);
+  margin-left: calc(var(--orb-d) / -2);
+  border-radius: 9999px;
+  overflow: hidden;
+  transform-origin: 50% 0;
+  background-color: #171c26;
+  background-image:
+    radial-gradient(circle at 50% 22%, transparent 48%, rgb(0 0 0 / 0.5) 100%),
+    url("/images/orb.webp");
+  background-repeat: no-repeat;
+  background-size:
+    100% 100%,
+    calc(var(--orb-d) * 1.403) calc(var(--orb-d) * 0.91);
+  background-position:
+    0 0,
+    calc(var(--orb-d) * -0.182) calc(var(--orb-d) * -0.348);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  will-change: transform;
+}
+
+/* ---------- 3D card ring ---------- */
+.ring-scene {
+  /* a long lens keeps the front cards from ballooning (Figma's front card is barely larger than its neighbours) */
+  perspective: 2800px;
+  perspective-origin: 50% 42%;
+}
+.ring-world {
+  transform: rotateX(-38deg) scale3d(0.32, 0.32, 0.32); /* = RING_START, before JS takes over */
+  position: absolute;
+  left: 50%;
+  top: var(--ring-y);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.ring-spinner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.ring-card {
+  /* card width fills its slice of the ring: 2 * r * tan(180deg / 10 cards) * 0.94 */
+  --card-w: calc(var(--ring-r) * 0.6);
+  position: absolute;
+  left: calc(var(--card-w) / -2);
+  top: calc(var(--card-w) * -0.26);
+  width: var(--card-w);
+  height: calc(var(--card-w) * 0.52);
+  margin: 0;
+  transform-style: preserve-3d;
+  /* no will-change here: the ring grows from 0.32x, and a promoted layer would stay rasterised small (blurry) */
+}
+.ring-card-face,
+.ring-card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--card-w) * 0.03);
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.ring-card-face {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 20px 40px rgb(0 0 0 / 0.45);
+}
+/* the far side of the ring: a dark glossy band (seen from behind) */
+.ring-card-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, rgb(210 215 225 / 0.32), rgb(90 95 110 / 0.14) 45%, rgb(20 22 28 / 0.28));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+/* ---------- Clients wheel ---------- */
+/* Figma CLIENTS frame (1728 wide): apex of the curve at x 24.2%, y 53.3%; names step 10deg on a ~31.5vw
+   radius; logo near the centre and paragraph from x ~64% (both nudged right so long names at the
+   apex never touch the logo). */
+.clients {
+  --apex-x: 24.2vw;
+  --apex-y: 53.3svh;
+  --wheel-r: 31.5vw;
+  background: linear-gradient(180deg, #1f1f1f 0%, #0d0d0d 55%, #030303 100%);
+}
+.clients-label {
+  position: absolute;
+  left: 5.1vw;
+  top: var(--apex-y);
+  transform: translateY(-50%);
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.clients-wheel {
+  position: absolute;
+  inset: 0;
+  /* names fade out toward the top and bottom edges */
+  mask-image: linear-gradient(180deg, transparent 4%, #000 26%, #000 78%, transparent 97%);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+[data-dragging] .clients-wheel {
+  cursor: grabbing;
+}
+.clients-name {
+  position: absolute;
+  /* the circle's centre: left of the apex by one radius */
+  left: calc(var(--apex-x) - var(--wheel-r));
+  top: var(--apex-y);
+  transform-origin: 0 0;
+  white-space: nowrap;
+  font-size: var(--text-client);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.72);
+  text-shadow: 0 0 16px rgb(255 255 255 / 0.35);
+  transition:
+    color 0.4s var(--ease-out-expo),
+    font-weight 0.4s var(--ease-out-expo);
+  will-change: transform, opacity;
+  cursor: inherit;
+}
+.clients-name[data-active] {
+  color: #fff;
+  font-weight: 500;
+  text-shadow: none;
+}
+.clients-name:hover {
+  color: rgb(255 255 255 / 0.85);
+}
+.clients-logo,
+.clients-copy {
+  position: absolute;
+  top: var(--apex-y);
+  transform: translateY(-50%);
+}
+.clients-logo {
+  /* a little right of centre so long names at the apex (e.g. "Marks and Spencer") never touch the logo */
+  left: 56.5vw;
+  width: 7.5vw;
+  height: 5.5vw;
+}
+.clients-logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.clients-copy {
+  left: 66vw;
+  width: 30vw;
+  display: grid;
+}
+.clients-copy p {
+  grid-area: 1 / 1; /* stack all paragraphs in one cell; the tallest sets the height */
+  align-self: center;
+  font-size: var(--text-body);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.clients-copy a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+/* one quick crossfade between clients */
+.clients-logo img,
+.clients-copy p {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s var(--ease-out-expo),
+    visibility 0s linear 0.35s;
+}
+.clients-logo img[data-on],
+.clients-copy p[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.45s ease 0.12s,
+    transform 0.6s var(--ease-out-expo) 0.12s,
+    visibility 0s;
+}
+/* phones and portrait tablets: label on top, wheel on the left, logo + paragraph stacked below */
+@media (max-width: 1023px) {
+  .clients {
+    --apex-x: 7vw;
+    --apex-y: 40svh;
+    --wheel-r: 62vw;
+  }
+  .clients-label {
+    top: 15svh;
+    left: 7vw;
+    transform: none;
+  }
+  .clients-name {
+    font-size: clamp(26px, 7.4vw, 44px);
+  }
+  .clients-wheel {
+    mask-image: linear-gradient(180deg, transparent 18%, #000 28%, #000 52%, transparent 62%);
+  }
+  .clients-logo {
+    left: 7vw;
+    top: 63svh;
+    width: min(34vw, 220px);
+    height: min(13vw, 84px);
+    transform: none;
+  }
+  .clients-logo img {
+    object-position: left center;
+  }
+  .clients-copy {
+    left: 7vw;
+    top: calc(63svh + min(13vw, 84px) + 2svh);
+    width: min(86vw, 640px);
+    transform: none;
+  }
+  .clients-copy p {
+    align-self: start;
+  }
+}
+
+/* ---------- Work page ---------- */
+/* Figma Work frame (1728 wide): side margin 1.55vw, 3 columns of 31.1vw with a 1.83vw gap, card radius
+   ~0.56vw; Sort By bar at 11.07vw from the top, 3.03vw tall; grid starts at 15.8vw. */
+.work {
+  --work-pad: clamp(16px, 1.55vw, 40px);
+  --work-gap: clamp(12px, 1.83vw, 40px);
+  padding: clamp(96px, 11.07vw, 220px) var(--work-pad) clamp(120px, 10vw, 200px);
+}
+.work-toolbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: calc((100% - 2 * var(--work-gap)) / 3);
+  margin-bottom: clamp(16px, 1.7vw, 34px);
+}
+.work-toolbar > [data-sort] {
+  flex: 1;
+}
+.work-sortbar button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  height: clamp(44px, 3.03vw, 60px);
+  padding-inline: clamp(14px, 1.1vw, 22px);
+  border-radius: clamp(6px, 0.46vw, 10px);
+  background: var(--color-sortbar);
+  font-size: var(--text-body);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.work-sortbar button:hover {
+  background: #202020;
+}
+.work-sort-arrow {
+  width: clamp(14px, 0.95vw, 18px);
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.work-sort-arrow[data-open] {
+  transform: rotate(90deg); /* the arrow turns to point down */
+}
+.work-sort-panel {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + clamp(10px, 1.7vw, 30px));
+  visibility: hidden;
+  padding-block: clamp(10px, 1.6vw, 28px);
+  border-radius: clamp(6px, 0.46vw, 10px);
+  background: rgb(80 80 80 / 0.92);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.45);
+}
+.work-sort-panel button {
+  display: block;
+  width: 100%;
+  padding: clamp(9px, 0.72vw, 14px) clamp(14px, 1.1vw, 22px);
+  text-align: left;
+  font-size: var(--text-body);
+  letter-spacing: -0.01em;
+  color: rgb(255 255 255 / 0.62);
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+.work-sort-panel button:hover,
+.work-sort-panel button:focus-visible {
+  background: #0b0b0b; /* hovered row darkens to near-black */
+  color: #fff;
+  outline: none;
+}
+.work-sort-panel button[aria-pressed="true"] {
+  color: #fff;
+}
+.work-chip {
+  flex: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--color-chip);
+  font-size: clamp(13px, 0.9vw, 16px);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.work-grid {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--work-gap);
+}
+.work-col {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--work-gap);
+}
+.work-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / var(--r, 1); /* height/width ratio set per card */
+  border-radius: clamp(6px, 0.56vw, 12px);
+  background: #1a1a1a;
+  opacity: 0; /* revealed by GSAP (see the noscript fallback in layout.tsx) */
+  visibility: hidden;
+  outline-offset: 3px;
+  transition: filter 0.5s var(--ease-out-expo);
+}
+.work-card-img {
+  object-fit: cover;
+  transition: transform 6s cubic-bezier(0.2, 0.6, 0.3, 1);
+}
+.work-card-info {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: clamp(14px, 1.4vw, 28px);
+  padding-top: 30%;
+  background: linear-gradient(0deg, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.4) 55%, transparent);
+}
+.work-card-info h2 {
+  font-size: clamp(16px, 1.3vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.work-card-info p {
+  margin-top: 4px;
+  font-size: clamp(12px, 0.85vw, 16px);
+  color: rgb(255 255 255 / 0.7);
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-card-info {
+    opacity: 0;
+    transition: opacity 0.45s var(--ease-out-expo);
+  }
+  .work-card-info > * {
+    transform: translateY(18px);
+    transition: transform 0.6s var(--ease-out-expo);
+  }
+  .work-card:hover .work-card-info,
+  .work-card:focus-visible .work-card-info {
+    opacity: 1;
+  }
+  .work-card:hover .work-card-info > *,
+  .work-card:focus-visible .work-card-info > * {
+    transform: none;
+  }
+  .work-card:hover .work-card-img {
+    transform: scale(1.07);
+  }
+  .work-grid:has(.work-card:hover) .work-card:not(:hover) {
+    filter: brightness(0.55);
+  }
+}
+.work-empty {
+  padding: 10vh 0;
+  text-align: center;
+  color: rgb(255 255 255 / 0.6);
+}
+/* tablet: two columns (the three column boxes dissolve into one 2-column flow) */
+@media (max-width: 1023px) {
+  .work-toolbar {
+    width: calc((100% - var(--work-gap)) / 2);
+  }
+  .work-grid {
+    display: block;
+    columns: 2;
+    column-gap: var(--work-gap);
+  }
+  .work-col {
+    display: contents;
+  }
+  .work-card {
+    break-inside: avoid;
+    margin-bottom: var(--work-gap);
+  }
+}
+/* phone: one column */
+@media (max-width: 639px) {
+  .work-toolbar {
+    width: 100%;
+  }
+  .work-card {
+    aspect-ratio: 1 / min(var(--r, 1), 1.1); /* no screen-filling portrait cards on phones */
+  }
+  .work-grid {
+    columns: 1;
+  }
+}
+
+/* ---------- Footer bar (inner pages) ---------- */
+.footer-bar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 40;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  background: linear-gradient(0deg, rgb(0 0 0 / 0.92), rgb(0 0 0 / 0.75));
+  backdrop-filter: blur(14px);
+  font-size: clamp(13px, 0.95vw, 17px);
+  color: rgb(255 255 255 / 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.6s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo),
+    visibility 0s linear 0.6s;
+}
+.footer-bar[data-shown] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.6s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo),
+    visibility 0s;
+}
+.footer-bar ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px clamp(20px, 4.2vw, 80px);
+  padding: clamp(14px, 1.6vw, 30px) 16px;
+}
+.footer-bar a,
+.footer-bar button {
+  transition: color 0.25s;
+  cursor: pointer;
+}
+.footer-bar a:hover,
+.footer-bar button:hover,
+.footer-bar a:focus-visible,
+.footer-bar button:focus-visible,
+.footer-bar button[aria-expanded="true"] {
+  color: #fff;
+}
+.footer-bar .dropup {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 6px;
+  min-width: 150px;
+  padding: 6px;
+  border-radius: 8px;
+  background: #1c1c1c;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    translate 0.4s var(--ease-out-expo),
+    visibility 0s linear 0.3s;
+}
+.footer-bar .dropup[data-open] {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+  transition:
+    opacity 0.3s,
+    translate 0.4s var(--ease-out-expo),
+    visibility 0s;
+}
+.footer-bar .dropup a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.7);
+}
+.footer-bar .dropup a:hover {
+  background: #0b0b0b;
+}
+@media (max-width: 767px) {
+  .footer-bar ul {
+    gap: 6px 18px;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Header hides on scroll down (inner pages) ---------- */
+[data-header] {
+  transition: transform 0.6s var(--ease-out-expo);
+}
+[data-header][data-hidden] {
+  transform: translateY(calc(-100% - 24px));
+}
+
+/* ---------- Industries / forms panel (opens from the pill) ---------- */
+/* Figma frame 9 (1728 wide): panel x 15.8% -> 84.2%, top 13%; thumbnail 33.8vw wide, 16:9, centred in
+   the upper part; three rows of chips at the bottom. */
+.panel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: radial-gradient(ellipse at 50% 100%, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.82) 70%);
+  opacity: 0;
+  visibility: hidden;
+}
+.panel-spotlight {
+  position: absolute;
+  left: 50%;
+  bottom: -6vh;
+  width: clamp(260px, 26vw, 560px);
+  height: 46vh;
+  margin-left: calc(clamp(260px, 26vw, 560px) / -2);
+  background: radial-gradient(ellipse 50% 60% at 50% 100%, rgb(240 222 188 / 0.8), rgb(200 170 125 / 0.25) 45%, transparent 72%);
+  filter: blur(6px);
+}
+.pill-panel {
+  --panel-bottom: 18vh;
+  position: fixed;
+  z-index: 41;
+  left: 15.8vw;
+  right: 15.8vw;
+  top: 13svh;
+  bottom: var(--panel-bottom);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3vh;
+  padding: clamp(28px, 5.5vh, 64px) clamp(20px, 4vw, 80px) clamp(24px, 4.5vh, 56px);
+  border-radius: clamp(16px, 1.26vw, 28px);
+  background: rgb(18 18 18 / 0.72);
+  backdrop-filter: blur(24px) saturate(1.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 40px 80px rgb(0 0 0 / 0.5);
+  visibility: hidden;
+}
+.panel-close {
+  position: absolute;
+  top: clamp(12px, 1.2vw, 22px);
+  right: clamp(12px, 1.2vw, 22px);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: rgb(255 255 255 / 0.6);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.panel-close svg {
+  width: 14px;
+}
+.panel-close:hover {
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+}
+.panel-media {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4vh;
+  width: 100%;
+}
+.panel-thumb {
+  position: relative;
+  width: min(49.4%, calc((100%) * 1));
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: clamp(8px, 0.6vw, 14px);
+  background: #1b1b1b;
+}
+.panel-thumb img {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.45s ease,
+    transform 1s var(--ease-out-expo);
+}
+.panel-thumb img[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.panel-view {
+  font-size: clamp(13px, 0.95vw, 17px);
+  color: rgb(255 255 255 / 0.75);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: rgb(255 255 255 / 0.3);
+  animation: panel-fade-up 0.6s var(--ease-out-expo) both;
+  transition: color 0.2s;
+}
+.panel-view:hover {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+@keyframes panel-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.panel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(6px, 0.5vw, 12px);
+  max-width: 62vw;
+}
+.panel-chip {
+  padding: clamp(8px, 0.55vw, 13px) clamp(16px, 1.6vw, 34px);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.11);
+  font-size: var(--text-body);
+  letter-spacing: -0.01em;
+  color: rgb(255 255 255 / 0.85);
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+.panel-chip:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+.panel-chip[aria-checked="true"] {
+  background: #fff;
+  color: #000;
+}
+@media (max-width: 767px) {
+  .pill-panel {
+    left: 4vw;
+    right: 4vw;
+    top: 11svh;
+    padding: 52px 16px 20px;
+  }
+  .panel-thumb {
+    width: 100%;
+  }
+  .panel-chips {
+    max-width: none;
+  }
+  .panel-chip {
+    font-size: 13px;
+    padding: 8px 13px;
+  }
+}
+
+/* ---------- Inner pages (Services, About, Contact, Careers, Legal) ---------- */
+.inner {
+  padding: clamp(110px, 11vw, 220px) clamp(16px, 5vw, 96px) clamp(140px, 12vw, 220px);
+}
+.inner-title {
+  max-width: 18ch;
+  font-size: clamp(36px, 4.6vw, 96px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.inner-intro {
+  max-width: 46ch;
+  margin-top: clamp(20px, 2.4vw, 44px);
+  font-size: clamp(17px, 1.45vw, 28px);
+  line-height: 1.3;
+  color: rgb(255 255 255 / 0.78);
+}
+.inner a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgb(255 255 255 / 0.35);
+  transition: text-decoration-color 0.2s;
+}
+.inner a:hover {
+  text-decoration-color: #fff;
+}
+.inner-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 80px);
+  margin-top: clamp(56px, 7vw, 140px);
+}
+.inner-columns h2 {
+  margin-bottom: 12px;
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+.inner-columns p,
+.inner-columns address {
+  font-size: var(--text-body);
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.72);
+}
+.inner-columns p + p {
+  margin-top: 10px;
+}
+@media (max-width: 767px) {
+  .inner-columns {
+    grid-template-columns: 1fr;
+  }
+}
+.services {
+  margin-top: clamp(56px, 7vw, 140px);
+}
+.service-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  align-items: start;
+  gap: clamp(20px, 3vw, 60px);
+  padding-block: clamp(28px, 3.2vw, 60px);
+}
+.service-divider {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: rgb(255 255 255 / 0.16);
+}
+.service-name {
+  font-size: clamp(22px, 2.1vw, 42px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.service-num {
+  display: block;
+  margin-bottom: 10px;
+  font-size: clamp(12px, 0.8vw, 15px);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: rgb(255 255 255 / 0.45);
+}
+.service-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: clamp(6px, 0.56vw, 12px);
+  background: #151515;
+}
+.service-text {
+  font-size: var(--text-body);
+  line-height: 1.4;
+  font-weight: 300;
+  color: rgb(255 255 255 / 0.75);
+}
+.service-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: #fff;
+}
+@media (max-width: 900px) {
+  .service-row {
+    grid-template-columns: 1fr;
+  }
+}
+/* hidden until revealed (noscript shows them, see layout.tsx) */
+.inner [data-reveal=""] {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .inner [data-reveal=""] {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+.footer-bar a {
+  text-decoration: none;
 }

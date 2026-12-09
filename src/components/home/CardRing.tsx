@@ -1,0 +1,165 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef } from "react";
+import { gsap } from "@/lib/gsap";
+import type { Project } from "@/lib/types";
+
+/*
+  CARD RING (Figma frame 13 + notes)
+  A circular, rotating ring of curved cards around the orb at horizon height, seen from slightly above.
+  The front cards are large across the lower middle of the screen; the back of the ring shows as a thin
+  edge behind the orb on both sides.
+
+  How it's built (plain CSS 3D, no WebGL):
+  - Each card is rotateY(angle) translateZ(radius) inside a "spinner" that rotates the whole ring, inside
+    a "world" tilted with rotateX so we look at the ring from slightly above.
+  - The orb is a flat element, so it can't hide the back of a 3D ring by itself. The ring is drawn twice:
+    one copy BEHIND the orb and one IN FRONT of it. Every frame, each card is shown in the front copy only
+    while it is on the near side of the ring, and in the back copy while it is on the far side.
+    Result: back cards disappear behind the orb, front cards pass in front of it.
+
+  Animation (notes): plays once when the orb reaches full size (not scrubbed):
+  1. A faint, tilted ring of ghostly cards (see-through, colourless, slightly blurred) fades in, back first.
+  2. It spins and grows toward the camera while the tilt flattens; cards gain colour and sharpness.
+  3. It eases into its final position, then keeps rotating slowly forever. It never reverses.
+*/
+
+type Props = { projects: Project[]; active: boolean; layer: "back" | "front"; state: RingState };
+
+export type RingState = {
+  spin: number; // degrees, rotation of the whole ring
+  tilt: number; // degrees, rotateX of the ring (negative = seen from above)
+  scale: number;
+  ghost: number; // 1 = ghostly (grey, blurred, see-through), 0 = full colour
+  alpha: number; // overall opacity
+};
+
+export const RING_START: RingState = { spin: -150, tilt: -38, scale: 0.32, ghost: 1, alpha: 0 };
+export const RING_END: RingState = { spin: 0, tilt: -12, scale: 1, ghost: 0, alpha: 1 };
+
+/* One copy of the ring (back or front). Rendering is driven by useRingDriver below. */
+export function RingLayer({ projects, layer }: Omit<Props, "active" | "state">) {
+  const step = 360 / projects.length;
+  return (
+    <div data-ring-layer={layer} className="ring-scene pointer-events-none absolute inset-0" aria-hidden={layer === "back"}>
+      <div data-ring-world className="ring-world">
+        <div data-ring-spinner className="ring-spinner">
+          {projects.map((p, i) => (
+            <figure
+              key={p.slug}
+              data-ring-card
+              data-angle={i * step}
+              className="ring-card"
+              style={{ transform: `rotateY(${i * step}deg) translateZ(var(--ring-r))` }}
+            >
+              <div className="ring-card-face">
+                <Image src={p.image} alt={layer === "front" ? `${p.client} – ${p.title}` : ""} fill sizes="(max-width: 767px) 45vw, 32vw" className="object-cover" />
+              </div>
+              <div className="ring-card-back" />
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/*
+  Drives both layers from one shared state object: applies transforms, swaps cards between the
+  back and front copies, and runs the one-time entry + the endless slow spin.
+*/
+export function useRingDriver(active: boolean, stageRef: React.RefObject<HTMLElement | null>) {
+  const state = useRef<RingState>({ ...RING_START });
+  const played = useRef(false);
+
+  // render loop: only while the stage is on screen
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const worlds = stage.querySelectorAll<HTMLElement>("[data-ring-world]");
+    const spinners = stage.querySelectorAll<HTMLElement>("[data-ring-spinner]");
+    const back = Array.from(stage.querySelectorAll<HTMLElement>('[data-ring-layer="back"] [data-ring-card]'));
+    const front = Array.from(stage.querySelectorAll<HTMLElement>('[data-ring-layer="front"] [data-ring-card]'));
+    const layers = stage.querySelectorAll<HTMLElement>("[data-ring-layer]");
+    const angles = back.map((c) => Number(c.dataset.angle));
+    const lastFront: boolean[] = [];
+    let lastGhost = -1;
+
+    const render = () => {
+      const s = state.current;
+      const worldT = `rotateX(${s.tilt}deg) scale3d(${s.scale}, ${s.scale}, ${s.scale})`;
+      const spinT = `rotateY(${s.spin}deg)`;
+      worlds.forEach((w) => (w.style.transform = worldT));
+      spinners.forEach((sp) => (sp.style.transform = spinT));
+      layers.forEach((l) => (l.style.opacity = String(s.alpha)));
+
+      // which cards are on the near half of the ring right now?
+      angles.forEach((a, i) => {
+        const z = Math.cos(((a + s.spin) * Math.PI) / 180); // > 0 = facing us (near side)
+        const isFront = z > 0;
+        if (lastFront[i] !== isFront) {
+          front[i].style.visibility = isFront ? "visible" : "hidden";
+          back[i].style.visibility = isFront ? "hidden" : "visible";
+          lastFront[i] = isFront;
+        }
+      });
+
+      // ghostly -> full colour (only touch the filter while it changes)
+      if (s.ghost !== lastGhost) {
+        const g = s.ghost;
+        const f = g > 0.001 ? `grayscale(${g}) blur(${(g * 4).toFixed(2)}px)` : "none";
+        const o = String(1 - g * 0.65);
+        [...back, ...front].forEach((c) => {
+          c.style.filter = f;
+          c.style.opacity = o;
+        });
+        lastGhost = g;
+      }
+    };
+
+    render();
+    let running = false;
+    const start = () => {
+      if (!running) {
+        gsap.ticker.add(render);
+        running = true;
+      }
+    };
+    const stop = () => {
+      if (running) {
+        gsap.ticker.remove(render);
+        running = false;
+      }
+    };
+    const io = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()));
+    io.observe(stage);
+    return () => {
+      io.disconnect();
+      stop();
+    };
+  }, [stageRef]);
+
+  // entry animation: once, when `active` first becomes true
+  useEffect(() => {
+    if (!active || played.current) return;
+    played.current = true;
+    const s = state.current;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      Object.assign(s, RING_END);
+      return;
+    }
+    const tl = gsap.timeline();
+    tl.to(s, { alpha: 1, duration: 0.6, ease: "power1.out" }, 0)
+      .to(s, { spin: RING_END.spin, scale: 1, tilt: RING_END.tilt, duration: 2.6, ease: "power3.out" }, 0.15)
+      .to(s, { ghost: 0, duration: 1.6, ease: "power2.inOut" }, 0.7)
+      // then keep rotating slowly and continuously
+      .add(() => {
+        gsap.to(s, { spin: "+=360", duration: 80, ease: "none", repeat: -1 });
+      });
+    return () => {
+      tl.kill();
+    };
+  }, [active]);
+}
