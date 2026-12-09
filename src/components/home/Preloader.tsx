@@ -133,7 +133,7 @@ export default function Preloader() {
   if (!active) return null;
 
   return (
-    <div ref={root} data-preloader className="fixed inset-0 z-[100] bg-black" aria-label="Intro animation">
+    <div ref={root} data-preloader className="fixed inset-0 z-[100] bg-black" role="img" aria-label="RIOO intro animation">
       <video
         ref={video}
         className="absolute inset-0 h-full w-full object-contain"

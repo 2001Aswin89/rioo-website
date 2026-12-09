@@ -65,7 +65,7 @@ export default function Header() {
             const active = pathname.startsWith(link.href);
             return (
               <li key={link.href} data-nav-item>
-                <Link
+                <Link prefetch={false}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={`nav-link ${active ? "font-medium" : "font-light"}`}
@@ -108,7 +108,7 @@ export default function Header() {
                 transform: menuOpen ? "translateY(0)" : "translateY(16px)",
               }}
             >
-              <Link href={link.href}>{link.label}</Link>
+              <Link prefetch={false} href={link.href}>{link.label}</Link>
             </li>
           ))}
         </ul>

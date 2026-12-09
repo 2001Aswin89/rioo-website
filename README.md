@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RIOO website
 
-## Getting Started
+The RIOO agency website, built from the Figma file for the Rioo Round 2 assignment (Q1).
+Home (preloader, hero, orb + 3D card ring, clients wheel, footer) and a Work page whose projects come from a database, plus simple Services, About, Contact, Careers and Legal pages.
 
-First, run the development server:
+**Live:** (link in the submission)
+
+## Stack
+
+| | |
+|---|---|
+| Framework | Next.js 16 (App Router, Cache Components), React 19, TypeScript |
+| Styling | Tailwind CSS 4 (design tokens in `src/app/globals.css`) |
+| Motion | GSAP 3 (ScrollTrigger, Flip) + Lenis smooth scroll |
+| Data | Supabase (Postgres + Row Level Security), read through its REST API |
+| Hosting | Vercel |
+
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev            # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+It works without any setup: with no database keys, projects and clients come from `src/data/*.json`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To use the database:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. In the Supabase SQL editor, run `supabase/schema.sql`, then `supabase/seed.sql`.
+2. Copy `.env.example` to `.env.local` and fill in the project URL and the **publishable** key.
+3. Restart `npm run dev`.
 
-## Learn More
+After you edit the JSON files, run `node scripts/make-seed.mjs` to rebuild `seed.sql`.
 
-To learn more about Next.js, take a look at the following resources:
+Database changes reach the live site within a few minutes, with no redeploy (`'use cache'` + `cacheLife('minutes')`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things are
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/app/                 pages (/, /work, /services, /about, /contact, /careers, /legal)
+src/components/home/     Preloader, Hero, HomeStage (orb), CardRing, ClientsWheel, FooterScene
+src/components/work/     WorkGrid (masonry, Sort By, FLIP filtering)
+src/components/layout/   Header, FixedPill (+ industries/forms panel), FooterBar, inner-page layout
+src/lib/                 data layer, GSAP/Lenis setup, types, category labels
+supabase/                schema.sql (tables + RLS), seed.sql (generated)
+```
 
-## Deploy on Vercel
+## Substitutions and decisions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Font:** the Figma file uses Gotham, which is a paid font, so the site uses Montserrat (self-hosted variable font, OFL).
+- **Copy and images:** headline, address, project and client content come from RIOO's company profile and brand guideline. Thumbnails were cut from the profile PDF, and client logos from its "Who we work with" page.
+- **Footer glow:** built with layered CSS gradients that only animate transform and opacity, instead of a video or WebGL, to stay light on phones.
+- **Card hover:** the notes ask for video previews, but there are no preview videos in the assets, so the image slowly pushes in instead.
+- **Work filters:** "Web & Mobile" was added to the Sort By list because it's one of RIOO's services. Industry filters come from the pill panel (`/work?industry=…`).
+- **Card ring:** built in CSS 3D (no WebGL). The ring is drawn twice so the back cards pass behind the orb.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Performance
+
+Mobile Lighthouse (local production build, simulated slow 4G and 4× CPU):
+
+| Page | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| Home | 90–99 | 100 | 100 | 100 |
+| Work | 96 | 100 | 100 | 100 |
+
+The production numbers from PageSpeed Insights on the live URL are in the submission.
+
+Reduced motion is respected throughout: no intro, no smooth scroll, and no decorative motion.
+
+## Git workflow
+
+`main` is production (Vercel), `dev` is for integration, and each feature goes on its own `feature/*` branch → PR into `dev` → reviewed merge into `main`. Commits follow Conventional Commits.
