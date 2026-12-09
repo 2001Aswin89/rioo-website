@@ -1,26 +1,174 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  RIOO design tokens.
+  Figma is drawn at 5670px = 3.28x a 1728px desktop, so every value below is already converted.
+  Font sizes are fluid: (figma px / 1728 * 100)vw, clamped so they never get too small or too big.
+  Tailwind v4 turns each --text-* into a utility (e.g. --text-nav -> class "text-nav").
+*/
+@theme {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-muted: #d9d9d9;
+  --color-sortbar: #171717;
+  --color-chip: rgb(98 98 98 / 0.39);
+
+  --text-nav: clamp(14px, 1.042vw, 20px); /* 18px @1728 */
+  --text-nav--line-height: 1;
+  --text-hero: clamp(30px, 2.274vw, 48px); /* 39.3px */
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.05em;
+  --text-pill: clamp(14px, 1.551vw, 30px); /* 26.8px */
+  --text-pill--line-height: 1;
+  --text-pill--letter-spacing: -0.02em;
+  --text-client: clamp(30px, 3.16vw, 64px); /* 54.6px */
+  --text-client--line-height: 0.96;
+  --text-client--letter-spacing: -0.05em;
+  --text-footer: clamp(28px, 2.558vw, 52px); /* 44.2px */
+  --text-footer--line-height: 0.96;
+  --text-footer--letter-spacing: -0.05em;
+  --text-body: clamp(15px, 1.233vw, 24px); /* 21.3px */
+  --text-body--line-height: 1.1;
+  --text-body--letter-spacing: -0.02em;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); /* quick start, slow settle */
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1); /* slow - fast - soft landing */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ---------- Base ---------- */
+html,
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: #fff;
+  color: #000;
+}
+:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 4px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------- Lenis smooth scroll (recommended CSS) ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- Nav hover: underline draws left->right, other links dim ---------- */
+.nav-list:hover .nav-link {
+  opacity: 0.45;
+}
+.nav-list .nav-link:hover,
+.nav-list .nav-link:focus-visible {
+  opacity: 1;
+}
+.nav-link {
+  position: relative;
+  transition: opacity 0.3s var(--ease-out-expo);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------- The glossy chrome pill ---------- */
+.pill {
+  /* two backgrounds: the dark fill (inside) and a chrome gradient that only shows in the border */
+  border: 2px solid transparent;
+  background:
+    linear-gradient(180deg, rgb(52 52 54 / 0.92), rgb(22 22 24 / 0.92)) padding-box,
+    linear-gradient(180deg, #f2f2f2 0%, #6b6b6b 38%, #2a2a2a 60%, #bdbdbd 100%) border-box;
+  box-shadow:
+    0 10px 30px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 -6px 12px rgb(0 0 0 / 0.35);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+/* the soft highlight that sweeps across the rim once (played by GSAP in the Hero) */
+.pill-sheen {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  padding: 2px;
+}
+
+/* ---------- Pill links: light -> bold on hover, caret lifts ---------- */
+.pill-link {
+  font-weight: 300;
+  transition: font-weight 0.25s var(--ease-out-expo);
+}
+.pill-link .caret {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+.pill-link:hover,
+.pill-link:focus-visible,
+.pill-link[aria-expanded="true"] {
+  font-weight: 600;
+}
+.pill-link:hover .caret,
+.pill-link:focus-visible .caret {
+  transform: translateY(-3px);
+}
+
+/* ---------- Reduced motion: turn off non-essential transitions ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- Hero: hidden before the entry animation runs (avoids a flash on load) ---------- */
+[data-hero] [data-line],
+[data-hero] [data-orb],
+[data-hero] [data-horizon],
+[data-pill] {
+  opacity: 0;
+}
+
+/* ---------- Mobile menu open: hide the pill behind it ---------- */
+html[data-menu="open"] [data-pill] {
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
