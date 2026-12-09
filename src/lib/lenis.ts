@@ -24,3 +24,12 @@ export function unlockScroll() {
   document.documentElement.style.overflow = "";
   instance?.start();
 }
+
+/* Scroll the page through Lenis when it's running (smooth), otherwise natively (reduced motion). */
+export function scrollToY(y: number, opts: { duration?: number; immediate?: boolean } = {}) {
+  if (instance) {
+    instance.scrollTo(y, { duration: opts.duration ?? 1, immediate: opts.immediate, force: true });
+  } else {
+    window.scrollTo({ top: y, behavior: opts.immediate ? "instant" : "smooth" });
+  }
+}

@@ -1,6 +1,7 @@
 import "server-only";
-import type { Project } from "./types";
+import type { Client, Project } from "./types";
 import localProjects from "@/data/projects.json";
+import localClients from "@/data/clients.json";
 
 /*
   Data layer for projects.
@@ -15,4 +16,9 @@ export async function getProjects(): Promise<Project[]> {
 
 export async function getFeaturedProjects(): Promise<Project[]> {
   return all.filter((p) => p.featured);
+}
+
+const clients = (localClients as Client[]).slice().sort((a, b) => a.sort_order - b.sort_order);
+export async function getClients(): Promise<Client[]> {
+  return clients;
 }
