@@ -7,8 +7,7 @@
 
   Centering uses inset-x-0 + mx-auto + w-fit (no CSS transform), so GSAP can animate the pill's
   transform freely and the pill always grows evenly from its center.
-  Each link reserves the width of its BOLD version (see .pill-link::after in globals.css),
-  so turning bold on hover never changes the pill's width or shifts the other words.
+  On hover the word turns bold, so the pill widens slightly - evenly on both sides.
 */
 export default function FixedPill() {
   return (
