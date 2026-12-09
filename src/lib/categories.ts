@@ -16,7 +16,7 @@ export const INDUSTRIES: { value: string; label: string }[] = [
   { value: "travel", label: "Travel" },
   { value: "real-estate", label: "Real Estate" },
   { value: "finance", label: "Finance" },
-  { value: "food-beverage", label: "Food & Beverage" },
+  { value: "food-beverage", label: "Food and Beverage" },
   { value: "education", label: "Education" },
   { value: "healthcare", label: "Healthcare" },
   { value: "fashion-lifestyle", label: "Fashion & Lifestyle" },
@@ -24,7 +24,7 @@ export const INDUSTRIES: { value: string; label: string }[] = [
   { value: "home-interiors", label: "Home & Interiors" },
   { value: "sports", label: "Sports" },
   { value: "community", label: "Community" },
-  { value: "b2b", label: "B2B" },
+  { value: "b2b", label: "B2B Industries" },
 ];
 
 export const categoryLabel = (v: string) => CATEGORIES.find((c) => c.value === v)?.label ?? "All";
