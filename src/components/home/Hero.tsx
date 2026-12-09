@@ -101,12 +101,12 @@ export default function Hero() {
         </span>
       </h1>
 
-      {/* Small dark-blue orb peeking up from the bottom edge, centered under the pill */}
-      <div
-        data-orb
-        className="absolute bottom-0 left-1/2 aspect-[1557/1010] w-[clamp(96px,7.64vw,170px)] -translate-x-1/2 translate-y-[57%]"
-      >
-        <Image src="/images/orb.png" alt="" fill sizes="170px" className="object-contain" />
+      {/* Small dark-blue orb peeking up from the bottom edge, centered under the pill.
+          Outer div positions it (57% of it sits below the screen edge); inner div is what GSAP animates. */}
+      <div className="absolute inset-x-0 bottom-0 mx-auto aspect-[1557/1010] w-[clamp(96px,7.64vw,170px)] translate-y-[57%]">
+        <div data-orb className="relative h-full w-full">
+          <Image src="/images/orb.png" alt="" fill sizes="170px" className="object-contain" />
+        </div>
       </div>
     </section>
   );
