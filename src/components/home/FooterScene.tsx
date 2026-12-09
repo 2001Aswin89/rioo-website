@@ -82,10 +82,10 @@ export default function FooterScene() {
         aria-label="Footer"
         className="absolute inset-x-0 top-[44.6%] flex justify-center gap-[clamp(32px,4.2vw,80px)] text-body max-md:top-[38%]"
       >
-        <Link data-fade href="/about" className="font-light underline decoration-[1.5px] underline-offset-[0.35em] hover:opacity-70">
+        <Link prefetch={false} data-fade href="/about" className="font-light underline decoration-[1.5px] underline-offset-[0.35em] hover:opacity-70">
           About
         </Link>
-        <Link data-fade href="/contact" className="font-medium hover:opacity-70">
+        <Link prefetch={false} data-fade href="/contact" className="font-medium hover:opacity-70">
           Get in touch
         </Link>
       </nav>

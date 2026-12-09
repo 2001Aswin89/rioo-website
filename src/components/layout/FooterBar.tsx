@@ -64,7 +64,7 @@ export default function FooterBar({ revealAt }: { revealAt?: string }) {
       <ul>
         {LINKS.map((l) => (
           <li key={l.label}>
-            <Link href={l.href} tabIndex={shown ? undefined : -1}>
+            <Link prefetch={false} href={l.href} tabIndex={shown ? undefined : -1}>
               {l.label}
             </Link>
           </li>
