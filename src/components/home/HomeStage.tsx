@@ -70,12 +70,12 @@ export default function HomeStage({ featured, children }: { featured: Project[];
         },
       );
 
-      // ring plays once the orb is (almost) full size
+      // ring plays once the orb is (almost) full size, and folds away if you scroll back above that point
       ScrollTrigger.create({
         trigger: root.current,
         start: () => `top+=${window.innerHeight * 0.92} top`,
-        once: true,
         onEnter: () => setRingActive(true),
+        onLeaveBack: () => setRingActive(false),
       });
     },
     { scope: root },
