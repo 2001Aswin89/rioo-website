@@ -10,7 +10,18 @@
     "width": 1322,
     "height": 748,
     "featured": true,
-    "sort_order": 1
+    "sort_order": 1,
+    "services": [
+      "Campaign Planning",
+      "Jingle Production",
+      "Script Fine-Tuning",
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "For Abhi Assured, we created Gadbad Singh — the world’s unluckiest man.",
+    "approach": "Until AbhiBus turns it all around. A quirky, music-led film that says it all: no gadbad, just a smooth ride.",
+    "result": null
   },
   {
     "slug": "total-environment-the-magic-faraway-tree-testimonial-series",
@@ -23,7 +34,16 @@
     "width": 1323,
     "height": 748,
     "featured": true,
-    "sort_order": 2
+    "sort_order": 2,
+    "services": [
+      "Campaign Planning",
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "The Magic Faraway Tree deserved more than a typical real estate film.",
+    "approach": "So we let the residents tell their own stories no scripts, just honest moments at home.",
+    "result": "The result was a warm, conversational film that truly reflected the community’s spirit."
   },
   {
     "slug": "crif-x-dentsu-podcast-series-with-ujjivan-small-finance-bank",
@@ -36,7 +56,15 @@
     "width": 1401,
     "height": 1411,
     "featured": true,
-    "sort_order": 3
+    "sort_order": 3,
+    "services": [
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "We brought it to life through an insightful podcast featuring the MD of Ujjivan Small Finance Bank—delivering both clarity and depth to the audience.",
+    "approach": null,
+    "result": null
   },
   {
     "slug": "gudgum-brand-film",
@@ -49,7 +77,16 @@
     "width": 1401,
     "height": 1411,
     "featured": true,
-    "sort_order": 4
+    "sort_order": 4,
+    "services": [
+      "Campaign Planning",
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "Inspired by the iconic Center Fresh ads, we created a quirky, high-energy film for GudGum a plastic-free chewing gum brand.",
+    "approach": null,
+    "result": "The video struck a chord with the audience and went on to perform exceptionally well online."
   },
   {
     "slug": "booch-brand-film",
@@ -62,7 +99,15 @@
     "width": 1401,
     "height": 1411,
     "featured": true,
-    "sort_order": 5
+    "sort_order": 5,
+    "services": [
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "A vibrant branded film created to reflect Booch’s bold and refreshing identity.",
+    "approach": null,
+    "result": "The project covered concept development, shoot, and post-production—resulting in a crisp, engaging visual that resonated with modern beverage lovers."
   },
   {
     "slug": "upgrad-documentary-film",
@@ -75,7 +120,15 @@
     "width": 1401,
     "height": 1411,
     "featured": true,
-    "sort_order": 6
+    "sort_order": 6,
+    "services": [
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "A campaign ad crafted to highlight upGrad’s commitment to career growth and lifelong learning.",
+    "approach": "From scripting to final edit, the ad focused on real stories and aspirations—delivering a message that’s both inspiring and relatable to today’s learners.",
+    "result": null
   },
   {
     "slug": "sakra-world-hospital-world-stroke-day-dvc-campaign",
@@ -88,7 +141,15 @@
     "width": 1401,
     "height": 1411,
     "featured": true,
-    "sort_order": 7
+    "sort_order": 7,
+    "services": [
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "The brief from Sakra was to create a set of DVCs for world stroke day set on 29th of October, in order to bring about awareness and necessity for people to act quickly and save a life.",
+    "approach": "This was an awareness driven campaign",
+    "result": null
   },
   {
     "slug": "groww-performance-led-ad-campaigns",
@@ -101,7 +162,15 @@
     "width": 1319,
     "height": 742,
     "featured": true,
-    "sort_order": 8
+    "sort_order": 8,
+    "services": [
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "At Groww, we at RIOO produced a set of performance driven ad’s in order to explain the norms of trading and investing in a more simplified manner.",
+    "approach": null,
+    "result": null
   },
   {
     "slug": "marks-spencer-winter-collection-campaign",
@@ -114,7 +183,15 @@
     "width": 889,
     "height": 1312,
     "featured": false,
-    "sort_order": 9
+    "sort_order": 9,
+    "services": [
+      "Scripting",
+      "Video Production",
+      "Post-Production"
+    ],
+    "strategy": "A special campaign for Marks & Spencer with Sunil Chhetri — not just the athlete, but the man.",
+    "approach": "We captured his style, warmth, and quiet charisma in a film that celebrated authenticity beyond the pitch.",
+    "result": null
   },
   {
     "slug": "hsbc-mutual-funds-performance-ads-series",
@@ -127,7 +204,15 @@
     "width": 767,
     "height": 1336,
     "featured": false,
-    "sort_order": 10
+    "sort_order": 10,
+    "services": [
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "HSBC wanted to simplify the concept of mutual funds for a broader audience through YouTube ads.",
+    "approach": "The focus was to educate without overwhelming demystifying mutual funds in an accessible, relatable way.",
+    "result": null
   },
   {
     "slug": "nova-ivf-fertility-youtube-performance-series",
@@ -140,7 +225,15 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 11
+    "sort_order": 11,
+    "services": [
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "The brief was clear—to create narrative-driven content that demystifies IVF and helps viewers understand the process in a more human and accessible format.",
+    "approach": null,
+    "result": null
   },
   {
     "slug": "oneplus-sunil-chhetri-x-oneplus",
@@ -153,7 +246,16 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 12
+    "sort_order": 12,
+    "services": [
+      "Script Planning",
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "The brief was to retain Sunil’s authentic energy as a sportsman and integrate OnePlus as a natural extension of high-performance—mirroring the synergy between our dynamic visuals and Sunil’s on-ground action.",
+    "approach": null,
+    "result": null
   },
   {
     "slug": "assetz-channel-partner-testimonial-video",
@@ -166,7 +268,15 @@
     "width": 1315,
     "height": 742,
     "featured": true,
-    "sort_order": 13
+    "sort_order": 13,
+    "services": [
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "The brief from Assetz was to ensure that the channel partner testimonials seamlessly blended with the overall video production and narrative — and we’re glad we were able to deliver just that, right on point.",
+    "approach": null,
+    "result": null
   },
   {
     "slug": "amazon-sunil-chhetri-x-amazon",
@@ -179,7 +289,16 @@
     "width": 966,
     "height": 1289,
     "featured": false,
-    "sort_order": 14
+    "sort_order": 14,
+    "services": [
+      "Script Planning",
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "A high-energy film that captured the power of movement and determination.",
+    "approach": "Centered around sport and performance, the ad showcased Amazon’s connection to ambition, drive, and next-gen delivery—both on and off the field.",
+    "result": null
   },
   {
     "slug": "joybean-brand-videos",
@@ -192,7 +311,16 @@
     "width": 1401,
     "height": 1408,
     "featured": false,
-    "sort_order": 15
+    "sort_order": 15,
+    "services": [
+      "Script Planning",
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "A stylish series of brand videos crafted to reflect the playful spirit and everyday comfort of Joybean shoes.",
+    "approach": "The visuals highlighted movement, attitude, and urban energy—perfectly matching the vibe of a brand made to step with joy.",
+    "result": null
   },
   {
     "slug": "cafe-stone-social-media-marketing",
@@ -205,7 +333,15 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 16
+    "sort_order": 16,
+    "services": [
+      "Social Media Marketing",
+      "Performance Marketing",
+      "Content Production"
+    ],
+    "strategy": "Cafe Stone is nestled in a charming colonial-era building, offering earthy vibes and delicious food.",
+    "approach": "At RIOO, we handle their end-to-end social media marketing, curating content that captures the café’s unique ambiance and culinary experience.",
+    "result": null
   },
   {
     "slug": "bhagwan-mahaveer-jain-hospital-social-media-marketing",
@@ -218,7 +354,14 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 17
+    "sort_order": 17,
+    "services": [
+      "Social Media Marketing",
+      "Content Production"
+    ],
+    "strategy": "Bhagwan Mahaveer Jain Hospital (BMJH) At RIOO, we handle the social media presence of Bhagwan Mahaveer Jain Hospital, one of the city’s trusted names in healthcare.",
+    "approach": "From capturing impactful doctor bytes to curating informative, health-related content — we ensure that credible medical information reaches audiences in the most engaging and accessible way.",
+    "result": null
   },
   {
     "slug": "hyphen-social-media-marketing",
@@ -231,7 +374,14 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 18
+    "sort_order": 18,
+    "services": [
+      "Social Media Marketing",
+      "Content Production"
+    ],
+    "strategy": "Hyphen is a vibrant co-living space in Bangalore that celebrates community, comfort, and a lifestyle that adapts to every individual.",
+    "approach": "At RIOO, we managed their end-to-end social media marketing — crafting content that reflects the energy of the space and the spirit of",
+    "result": null
   },
   {
     "slug": "pearl-concept-social-media-marketing",
@@ -244,7 +394,15 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 19
+    "sort_order": 19,
+    "services": [
+      "Social Media Marketing",
+      "Performance Marketing",
+      "Content Production"
+    ],
+    "strategy": "Pearl Concept is your go-to destination for all things interiors and hardware — a vibrant space where design meets functionality.",
+    "approach": "At RIOO, we curate dynamic content across verticals like customer testimonials, visually rich site visits, and product-centric videos that let the brand’s quality and personality shine through",
+    "result": null
   },
   {
     "slug": "fairplay-sports-multiple-athlete-campaigns",
@@ -257,7 +415,16 @@
     "width": 1401,
     "height": 1401,
     "featured": false,
-    "sort_order": 20
+    "sort_order": 20,
+    "services": [
+      "Script Planning",
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "FairPlay Sports is a leading athlete management company, and RIOO proudly partners with them as their go-to video production team for all major campaigns.",
+    "approach": "We’ve had the privilege of producing high-impact content featuring some of India’s top athletes, including Sunil Chhetri, Gurpreet Singh Sandhu, Prasidh Krishna, and more — capturing their stories, spirit, and sporting excellence.",
+    "result": null
   },
   {
     "slug": "delta-laminates-studio-social-media-marketing",
@@ -270,7 +437,15 @@
     "width": 755,
     "height": 1330,
     "featured": false,
-    "sort_order": 21
+    "sort_order": 21,
+    "services": [
+      "Social Media Marketing",
+      "Performance Marketing",
+      "Content Production"
+    ],
+    "strategy": "At Delta, we focused on highlighting their premium range of laminate products.",
+    "approach": "From building strategies to content creation, the content was crafted to reflect Delta’s modern aesthetics and quality offerings, strengthening their brand presence in the interior design space.",
+    "result": null
   },
   {
     "slug": "cinnamon-social-media-marketing",
@@ -283,7 +458,14 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 22
+    "sort_order": 22,
+    "services": [
+      "Social Media Marketing",
+      "Content Production"
+    ],
+    "strategy": "At Cinnamon, we captured the essence of curated fashion and timeless style.",
+    "approach": "With textures, tones, and silhouettes that speak softly yet boldly, the visuals reflected Cinnamon Boutique’s passion for refined elegance and effortless individuality.",
+    "result": null
   },
   {
     "slug": "jito-brand-film",
@@ -296,7 +478,16 @@
     "width": 900,
     "height": 1341,
     "featured": false,
-    "sort_order": 23
+    "sort_order": 23,
+    "services": [
+      "Script Planning",
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "A purposeful brand film celebrating unity, leadership, and growth within the Jain community.",
+    "approach": "Through impactful visuals and meaningful narratives, the film highlighted JITO’s commitment to entrepreneurship, social responsibility, and collective progress.",
+    "result": null
   },
   {
     "slug": "kava-life-social-media-marketing",
@@ -309,7 +500,14 @@
     "width": 755,
     "height": 1329,
     "featured": false,
-    "sort_order": 24
+    "sort_order": 24,
+    "services": [
+      "Social Media Marketing",
+      "Content Production"
+    ],
+    "strategy": "Kava social media marketing is rooted in the wisdom of Ayurveda and the rhythm of nature.",
+    "approach": "Blending wellness, tradition, and purity, the visuals captured Kava Life’s essence—where ancient healing meets modern living in every mindful moment.",
+    "result": null
   },
   {
     "slug": "klutch-social-media-marketing",
@@ -322,7 +520,14 @@
     "width": 765,
     "height": 1329,
     "featured": false,
-    "sort_order": 25
+    "sort_order": 25,
+    "services": [
+      "Social Media Marketing",
+      "Content Production"
+    ],
+    "strategy": "Klutch is a high-energy sports arena built for those who live and breathe the game.",
+    "approach": "From football to cricket and everything in between, it’s a turf where adrenaline, power, and grit come alive. At RIOO, we capture the very essence of Klutch — through visuals that showcase its world-class facilities and the intensity of every move, every match, and every moment that hits harder.",
+    "result": null
   },
   {
     "slug": "luft-website-video",
@@ -335,7 +540,16 @@
     "width": 1401,
     "height": 1411,
     "featured": true,
-    "sort_order": 26
+    "sort_order": 26,
+    "services": [
+      "Script Planning",
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "A minimal and expressive brand film designed to reflect Luft’s clean aesthetics and thoughtful design language.",
+    "approach": "The visuals embraced simplicity, movement, and air-like lightness—echoing the brand’s vision of effortless living and elevated form.",
+    "result": null
   },
   {
     "slug": "taara-silver-social-media-marketing",
@@ -348,7 +562,15 @@
     "width": 745,
     "height": 1331,
     "featured": false,
-    "sort_order": 27
+    "sort_order": 27,
+    "services": [
+      "Social Media Marketing",
+      "Performance Marketing",
+      "Content Production"
+    ],
+    "strategy": "At RIOO, we’re committed to crafting a tailored social media strategy that reflects Taara Silver’s unique brand identity and aspirations.",
+    "approach": "From design-led storytelling to platform-specific content, our approach ensures the brand’s elegance and authenticity shine through every post.",
+    "result": null
   },
   {
     "slug": "sambhav-ventures-social-media-marketing",
@@ -361,7 +583,15 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 28
+    "sort_order": 28,
+    "services": [
+      "Social Media Marketing",
+      "Performance Marketing",
+      "Content Production"
+    ],
+    "strategy": "Sambhav Ventures is a Bangalore-based real estate company known for crafting some of the city’s finest properties.",
+    "approach": "At RIOO, we handle their end-to-end marketing — elevating the brand’s social presence through content that truly reflects the quality they deliver. From site visits and customer testimonials to location showcases and more, we ensure every visual speaks the language of trust, elegance, and excellence.",
+    "result": null
   },
   {
     "slug": "food-for-thought-social-media-marketing",
@@ -374,7 +604,15 @@
     "width": 751,
     "height": 1330,
     "featured": false,
-    "sort_order": 29
+    "sort_order": 29,
+    "services": [
+      "Social Media Marketing",
+      "Performance Marketing",
+      "Content Production"
+    ],
+    "strategy": "Food For Thought is a gourmet bespoke catering company known for its beautifully crafted, fine-dining experiences.",
+    "approach": "At RIOO, we manage their social media presence, curating content that captures the artistry behind every dish — ensuring the food not only looks exquisite but leaves a lasting impression online.",
+    "result": null
   },
   {
     "slug": "longer-appliances-social-media-marketing",
@@ -387,7 +625,15 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 30
+    "sort_order": 30,
+    "services": [
+      "Social Media Marketing",
+      "Performance Marketing",
+      "Content Production"
+    ],
+    "strategy": "Longer is a home appliance brand committed to enhancing everyday living through smart, durable, and thoughtfully designed products.",
+    "approach": "At RIOO, our content strategy focuses on showcasing Longer’s promise of quality living — from essential kitchen tools to lifestyle innovations — through engaging, product-led videos that speak directly to modern households.",
+    "result": null
   },
   {
     "slug": "arc-athlete-recovery-social-media-video",
@@ -400,7 +646,16 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 31
+    "sort_order": 31,
+    "services": [
+      "Script Planning",
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "A social media video focused on strength, recovery, and resilience.",
+    "approach": "Showcasing the science behind performance healing, the visuals captured ARC’s commitment to helping athletes bounce back stronger—both physically and mentally.",
+    "result": null
   },
   {
     "slug": "studio-mason-social-media-marketing",
@@ -413,7 +668,14 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 32
+    "sort_order": 32,
+    "services": [
+      "Social Media Marketing",
+      "Content Production"
+    ],
+    "strategy": "At Studio Mason, we highlighted their passion for craftsmanship and storytelling through material.",
+    "approach": "Every frame echoed the brand’s belief that every mix—of texture, tone, or technique—carries a story waiting to be told.",
+    "result": null
   },
   {
     "slug": "the-still-circle-floating-sound-immersion-video",
@@ -426,7 +688,16 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 33
+    "sort_order": 33,
+    "services": [
+      "Script Planning",
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "We crafted a calming and immersive campaign ad for The Still Circle, a brand centered around wellness and mindfulness.",
+    "approach": "Through gentle visuals and thoughtful storytelling, the ad reflects the brand’s essence—promoting inner peace, healing, and emotional balance.",
+    "result": null
   },
   {
     "slug": "world-of-astro-more-than-a-brunch",
@@ -439,7 +710,16 @@
     "width": 1400,
     "height": 1400,
     "featured": false,
-    "sort_order": 34
+    "sort_order": 34,
+    "services": [
+      "Script Planning",
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "For their signature event More Than a Brunch, RIOO produced a vibrant visual campaign that captured the energy, elegance, and experience of the day — bringing the event to life, frame by frame.",
+    "approach": null,
+    "result": null
   },
   {
     "slug": "zivame-grand-lingerie-festival",
@@ -452,7 +732,16 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 35
+    "sort_order": 35,
+    "services": [
+      "Script Planning",
+      "Pre-Production",
+      "Production",
+      "Post-Production"
+    ],
+    "strategy": "For Zivame’s Grand Lingerie Festival, we captured a heartwarming campaign where Zivame employees surprised real customers at their doorstep — with confetti, cheers, and an unexpected celebration that brought joy, authenticity, and delight to life on screen.",
+    "approach": null,
+    "result": null
   },
   {
     "slug": "klutch-brand-identity-content",
@@ -465,7 +754,16 @@
     "width": 1120,
     "height": 1400,
     "featured": false,
-    "sort_order": 36
+    "sort_order": 36,
+    "services": [
+      "Social Media Management",
+      "Content Strategy",
+      "Content Planning",
+      "Production Work"
+    ],
+    "strategy": "Klutch is a premium turf and gaming space located in Bangalore.",
+    "approach": "Since its inception, we have played a key role in building the brand’s digital identity right from setting up its social platforms, making their logo to crafting strategic content plans and executing complete production workflows.",
+    "result": null
   },
   {
     "slug": "cafe-stone-visual-identity-content",
@@ -478,7 +776,17 @@
     "width": 1080,
     "height": 1080,
     "featured": false,
-    "sort_order": 37
+    "sort_order": 37,
+    "services": [
+      "Social Media Management",
+      "Content Strategy",
+      "Content Planning",
+      "Production",
+      "Performance Marketing"
+    ],
+    "strategy": "Cafe Stone is a charming cafe nestled within the historic Cinnamon premises, bringing the charm of a bygone era to the heart of Bengaluru.",
+    "approach": "Since the early stages, we have been instrumental in defining its visual identity, curating content and enhancing brand awareness through performance driven campaigns. Through a focused approach to storytelling and marketing, the cafe has steadily expanded its presence, becoming a well-loved spot for both regulars and new visitors alike.",
+    "result": null
   },
   {
     "slug": "food-for-thought-content-strategy-creatives",
@@ -491,7 +799,17 @@
     "width": 1120,
     "height": 1400,
     "featured": false,
-    "sort_order": 38
+    "sort_order": 38,
+    "services": [
+      "Social Media Management",
+      "Content Strategy",
+      "Content Planning",
+      "Production",
+      "Performance Marketing"
+    ],
+    "strategy": "Food For Thought is a bespoke gourmet curator, serving weddings, corporate events, and private gatherings across Bangalore.",
+    "approach": "We’ve played a key role in shaping its digital presence, curating content, maintaining consistent production quality and crafting a visual identity that reflects its global culinary ethos. Alongside organic growth strategies, we have executed performance campaigns focused on boosting visibility and delivering measurable impact.",
+    "result": null
   },
   {
     "slug": "taara-silver-digital-strategy-creatives",
@@ -504,7 +822,17 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 39
+    "sort_order": 39,
+    "services": [
+      "Social Media Management",
+      "Content Strategy",
+      "Content Planning",
+      "Production",
+      "Performance Marketing"
+    ],
+    "strategy": "We oversee their digital presence, from strategic planning and content creation to influencer collaborations and ad campaigns.",
+    "approach": null,
+    "result": "With a focus on performance-led storytelling and visually compelling assets, we've helped position Taara as a standout name in contemporary, everyday jewellery."
   },
   {
     "slug": "bhagwan-mahaveer-jain-hospital-content-strategy-creatives",
@@ -517,7 +845,16 @@
     "width": 1120,
     "height": 1400,
     "featured": false,
-    "sort_order": 40
+    "sort_order": 40,
+    "services": [
+      "Social Media Management",
+      "Content Strategy",
+      "Content Planning",
+      "Production"
+    ],
+    "strategy": "Bhagwan Mahaveer Jain Hospital (BMJH) is a trusted multi-specialty healthcare institution known for its patient-first approach and clinical expertise.",
+    "approach": "We have been managing their social presence for a while now, overseeing content strategy, planning, and end-to-end production. Our approach focuses on creating informative, doctor-led reels through regular on-site shoots, helping simplify medical information for the digital audience. Through consistent content and a strategic lens, we’ve strengthened BMJH’s online presence and positioned it as a credible voice in the healthcare space.",
+    "result": null
   },
   {
     "slug": "sambhav-ventures-brand-building-creatives",
@@ -530,7 +867,17 @@
     "width": 1120,
     "height": 1400,
     "featured": false,
-    "sort_order": 41
+    "sort_order": 41,
+    "services": [
+      "Social Media Management",
+      "Content Strategy",
+      "Content Planning",
+      "Production",
+      "Performance Marketing"
+    ],
+    "strategy": "We’ve been involved with Sambhav Realty since its inception, building the brand from the ground up.",
+    "approach": "Our efforts span end-to-end social media management, on-ground reel production and performance marketing. By combining strategic insight with consistent execution, we’ve strengthened Sambhav’s presence and positioned it as a credible, future-focused player in the real estate space.",
+    "result": null
   },
   {
     "slug": "pearl-concept-content-creatives",
@@ -543,7 +890,16 @@
     "width": 1120,
     "height": 1400,
     "featured": false,
-    "sort_order": 42
+    "sort_order": 42,
+    "services": [
+      "Social Media Management",
+      "Content Strategy",
+      "Content Planning",
+      "Production"
+    ],
+    "strategy": "Pearl Concept is a Bangalore based hardware and interior solutions store, catering to architects, designers and discerning homeowners.",
+    "approach": "Our strategies have leaned into visually engaging reels, anchoring the brand in the scroll-first world without compromising on its design sensibilities.",
+    "result": "With a considered approach to content and a strong visual narrative, we’ve helped shape the brand’s online identity; elevating its grid, expanding its reach and refining its voice."
   },
   {
     "slug": "longer-appliances-performance-creatives",
@@ -556,7 +912,17 @@
     "width": 1120,
     "height": 1400,
     "featured": false,
-    "sort_order": 43
+    "sort_order": 43,
+    "services": [
+      "Social Media Management",
+      "Content Strategy",
+      "Content Planning",
+      "Production",
+      "Performance Marketing"
+    ],
+    "strategy": "Our approach combines platform-first storytelling, motion graphic reels and a visually cohesive content grid that brings clarity and consistency to the brand’s feed.",
+    "approach": "Influencer partnerships add credibility, while performance campaigns ensure that reach translates into results.",
+    "result": "By pairing creative precision with data-driven execution, we’ve significantly scaled Longer’s digital footprint, strengthening engagement and positioning it as a trusted name in a highly competitive category."
   },
   {
     "slug": "kava-life-content-strategy-creatives",
@@ -569,7 +935,16 @@
     "width": 1120,
     "height": 1400,
     "featured": false,
-    "sort_order": 44
+    "sort_order": 44,
+    "services": [
+      "Social Media Management",
+      "Content Strategy",
+      "Content Planning",
+      "Production"
+    ],
+    "strategy": "Kava Life, a subsidiary of the Fateh Group, specialises in high quality herbal extracts and oleoresins, catering to industries such as pharmaceuticals, cosmetic and nutraceuticals.",
+    "approach": "We shape the brand’s digital voice, aligning content strategy and production with its core values and scientific expertise. Our work ensures Kava Life’s expertise in botanical science is communicated effectively across platforms, reinforcing its identity as a trusted leader in herbal extraction.",
+    "result": null
   },
   {
     "slug": "joybean-digital-launch-campaign",
@@ -582,7 +957,14 @@
     "width": 786,
     "height": 1400,
     "featured": false,
-    "sort_order": 45
+    "sort_order": 45,
+    "services": [
+      "Content Production",
+      "Digital Campaign Management"
+    ],
+    "strategy": "Joybean is a footwear brand built around comfort, individuality, and bold self-expression.",
+    "approach": "Joybean’s digital launch was powered by full campaign execution and original content production. The visuals were built for reuse across social media, the website, and OOH formats, with campaign assets designed to maintain consistency across platforms.",
+    "result": null
   },
   {
     "slug": "delta-laminates-studio-content-amplification",
@@ -595,7 +977,16 @@
     "width": 1080,
     "height": 1080,
     "featured": false,
-    "sort_order": 46
+    "sort_order": 46,
+    "services": [
+      "Social Media Management",
+      "Content Strategy",
+      "Content Planning",
+      "Production Work"
+    ],
+    "strategy": "Delta Laminates has been pioneering surface innovation since 2000, offering a wide range of high-quality laminates.",
+    "approach": "We’ve managed their social media presence with a content strategy rooted in their design-first philosophy, while running digital amplification campaigns to boost reach, engagement and brand.",
+    "result": null
   },
   {
     "slug": "cinnamon-social-digital-amplification",
@@ -608,7 +999,16 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 47
+    "sort_order": 47,
+    "services": [
+      "Social Media Management",
+      "Content Strategy",
+      "Content Planning",
+      "Production Work"
+    ],
+    "strategy": "Cinnamon houses 50+ Indian fashion and lifestyle brands inside a beautifully restored heritage bungalow.",
+    "approach": null,
+    "result": "We handled end-to-end social media and digital amplification, growing brand visibility while staying true to its curated and cultural roots."
   },
   {
     "slug": "studio-mason-brand-identity-content",
@@ -621,7 +1021,14 @@
     "width": 1080,
     "height": 1350,
     "featured": false,
-    "sort_order": 48
+    "sort_order": 48,
+    "services": [
+      "Social Media Management",
+      "Content Production"
+    ],
+    "strategy": "Studio Mason offers premium outdoor furniture and finishes with a modern architectural appeal.",
+    "approach": "We laid the foundation for their digital journey, developing a cohesive content strategy, managing their social platforms and building a website that mirrors their design ethos and modern aesthetic.",
+    "result": null
   },
   {
     "slug": "studio-mason-website",
@@ -634,7 +1041,14 @@
     "width": 1400,
     "height": 1212,
     "featured": false,
-    "sort_order": 49
+    "sort_order": 49,
+    "services": [
+      "Layout Planning",
+      "Website Development"
+    ],
+    "strategy": "We designed and developed a clean, modern, and responsive website for Studio Mason, a creative architectural studio.",
+    "approach": "The site reflects their minimalist design ethos, showcases their team and projects, and provides an engaging user experience across all devices—helping them present their work professionally and attract new clients.",
+    "result": null
   },
   {
     "slug": "kava-life-website",
@@ -647,7 +1061,14 @@
     "width": 1401,
     "height": 1411,
     "featured": false,
-    "sort_order": 50
+    "sort_order": 50,
+    "services": [
+      "Layout Planning",
+      "Website Development"
+    ],
+    "strategy": "We designed a professional and clean website for Kava Life, a pharmaceutical company.",
+    "approach": "The site showcases their products, innovations, and manufacturing excellence while reflecting their commitment to wellness through traditional and science-backed practices.",
+    "result": null
   },
   {
     "slug": "luft-website",
@@ -660,7 +1081,14 @@
     "width": 1401,
     "height": 1287,
     "featured": false,
-    "sort_order": 51
+    "sort_order": 51,
+    "services": [
+      "Layout Planning",
+      "Website Development"
+    ],
+    "strategy": "We developed a modern, minimal website for Luft fans, a brand focused on clean air and sustainable living.",
+    "approach": "The site effectively presents their products and mission, with a user-friendly interface that highlights their innovation in air purification and eco-conscious solutions.",
+    "result": null
   },
   {
     "slug": "projekt-draw-website",
@@ -673,6 +1101,13 @@
     "width": 1400,
     "height": 1300,
     "featured": false,
-    "sort_order": 52
+    "sort_order": 52,
+    "services": [
+      "Layout Planning",
+      "Website Development"
+    ],
+    "strategy": "We built a stylish and responsive website for Projekt Draw, a contemporary fashion brand.",
+    "approach": "The design focused on clean visuals and an editorial feel, allowing their collections and brand story to stand out while offering a smooth shopping experience for users.",
+    "result": null
   }
 ]
