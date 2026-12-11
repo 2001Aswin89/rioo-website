@@ -349,6 +349,9 @@ html[data-intro="done"] [data-preloader] {
 
 /* ---------- 3D card ring ---------- */
 .ring-scene {
+  /* hidden until CardRing's driver shows it, so the small start ring never flashes before JS runs */
+  visibility: hidden;
+  opacity: 0;
   /* a long lens keeps the front cards from ballooning (Figma's front card is barely larger than its neighbours) */
   perspective: 2800px;
   perspective-origin: 50% 42%;
