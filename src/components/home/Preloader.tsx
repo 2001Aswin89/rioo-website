@@ -22,7 +22,9 @@ import { lockScroll, unlockScroll } from "@/lib/lenis";
   straight to the logo if the video can't autoplay.
 */
 
-// survives client-side navigation, resets on a full page load
+// Set once the intro has handed off to the page. It survives client-side navigation (going back
+// to Home doesn't replay it) and resets on a full page load. It's only set when the handoff starts,
+// not when the effect runs, because React runs effects twice in development (Strict Mode).
 let playedThisLoad = false;
 const VIDEO = { w: 1280, h: 720 }; // intro video size
 // Where the logo sits in the video's last frame (measured from the frame, in video pixels)
@@ -46,6 +48,7 @@ export default function Preloader() {
   function handoff(early = false) {
     if (started.current || !root.current || !video.current || !logo.current) return;
     started.current = true;
+    playedThisLoad = true;
     setCanSkip(false);
     const v = video.current;
     const l = logo.current;
@@ -93,7 +96,6 @@ export default function Preloader() {
   useLayoutEffect(() => {
     const html = document.documentElement;
     const seen = playedThisLoad;
-    playedThisLoad = true;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (seen || reduce) {
@@ -109,10 +111,11 @@ export default function Preloader() {
     window.scrollTo(0, 0);
     lockScroll();
 
+    let alive = true; // false once this effect is torn down, so its callbacks stop acting
     const v = video.current!;
     v.muted = true; // required for autoplay on iOS
     v.src = window.innerWidth < 768 ? "/videos/rioo-intro-480.mp4" : "/videos/rioo-intro-720.mp4";
-    v.play().catch(() => handoff(true)); // autoplay blocked (e.g. low-power mode) -> go straight to the logo
+    v.play().catch(() => alive && handoff(true)); // autoplay blocked (e.g. low-power mode) -> go straight to the logo
 
     // If the video hasn't started after 4s (slow network), don't keep people waiting
     const fallback = window.setTimeout(() => {
@@ -125,9 +128,16 @@ export default function Preloader() {
     window.addEventListener("keydown", onKey);
 
     return () => {
+      alive = false;
       window.clearTimeout(fallback);
       window.clearTimeout(showSkip);
       window.removeEventListener("keydown", onKey);
+      // Torn down before the handoff (React's dev double-run, or leaving the page mid-intro):
+      // never leave the page locked. A handoff in progress unlocks itself when it finishes.
+      if (!started.current) {
+        v.pause();
+        unlockScroll();
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
