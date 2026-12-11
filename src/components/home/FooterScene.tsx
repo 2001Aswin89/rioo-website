@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import FooterGlow from "./FooterGlow";
 
 /*
   FOOTER (Figma frame "MacBook Pro 16 - 15")
@@ -11,8 +12,8 @@ import { gsap, useGSAP } from "@/lib/gsap";
   behind the fixed pill.
 
   Orb glow: soft, blurred RIOO colours (pink, magenta, orange, purple) rising from the bottom edge,
-  always moving - it breathes, shifts and swirls in a seamless loop. Built with layered CSS gradients
-  that only animate transform/opacity (GPU-friendly), instead of a video or WebGL, to stay fast on phones.
+  always moving - it breathes, shifts and swirls in a seamless loop. Drawn by a WebGL shader
+  (FooterGlow), with the old layered CSS gradients as the fallback when WebGL isn't available.
 
   On scroll into view: headline lines rise from behind a mask one after the other, then the links,
   divider, tagline and address fade up. The glow fades up from the bottom at the same time.
@@ -56,11 +57,7 @@ export default function FooterScene() {
 
       {/* Animated orb glow rising from the bottom centre */}
       <div aria-hidden="true" data-glow className="footer-glow">
-        <span className="glow-blob glow-blob--orange" />
-        <span className="glow-blob glow-blob--magenta" />
-        <span className="glow-blob glow-blob--purple" />
-        <span className="glow-blob glow-blob--pink" />
-        <span className="glow-blob glow-blob--core" />
+        <FooterGlow />
       </div>
 
       {/* Headline */}

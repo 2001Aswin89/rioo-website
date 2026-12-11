@@ -33,10 +33,15 @@ export type RingState = {
   scale: number;
   ghost: number; // 1 = ghostly (grey, blurred, see-through), 0 = full colour
   alpha: number; // overall opacity
+  front: number; // extra opacity of the front half (0 -> 1 just after the back: "back edge first")
 };
 
-export const RING_START: RingState = { spin: -150, tilt: -38, scale: 0.32, ghost: 1, alpha: 0 };
-export const RING_END: RingState = { spin: 0, tilt: -12, scale: 1, ghost: 0, alpha: 1 };
+export const RING_START: RingState = { spin: -150, tilt: -38, scale: 0.32, ghost: 1, alpha: 0, front: 0 };
+export const RING_END: RingState = { spin: 0, tilt: -12, scale: 1, ghost: 0, alpha: 1, front: 1 };
+
+/* the arc (as cos of the card's angle) over which a card fades from the back copy to the front copy */
+const FADE_FROM = -0.02;
+const FADE_TO = 0.3;
 
 /* One copy of the ring (back or front). Rendering is driven by useRingDriver below. */
 export function RingLayer({ projects, layer }: Omit<Props, "active" | "state">) {
@@ -83,47 +88,55 @@ export function useRingDriver(active: boolean, stageRef: React.RefObject<HTMLEle
     const front = Array.from(stage.querySelectorAll<HTMLElement>('[data-ring-layer="front"] [data-ring-card]'));
     const layers = stage.querySelectorAll<HTMLElement>("[data-ring-layer]");
     const angles = back.map((c) => Number(c.dataset.angle));
-    const lastFront: boolean[] = [];
+    const lastMix: number[] = [];
     let lastGhost = -1;
 
     let last = "";
     const render = () => {
       const s = state.current;
       // nothing moved since the last frame -> no DOM writes at all
-      const key = `${s.spin.toFixed(3)}|${s.tilt}|${s.scale}|${s.alpha}|${s.ghost}`;
+      const key = `${s.spin.toFixed(3)}|${s.tilt}|${s.scale}|${s.alpha}|${s.ghost}|${s.front}`;
       if (key === last) return;
       last = key;
       // while the ring is fully transparent, take it out of rendering completely (3D layers cost
       // compositing work even at opacity 0, which made the orb's scroll growth stutter)
       const shown = s.alpha > 0.001;
-      layers.forEach((l) => (l.style.visibility = shown ? "visible" : "hidden"));
+      layers.forEach((l) => {
+        l.style.visibility = shown ? "visible" : "hidden";
+        if (!shown) l.style.opacity = "0";
+      });
       if (!shown) return;
       const worldT = `rotateX(${s.tilt}deg) scale3d(${s.scale}, ${s.scale}, ${s.scale})`;
       const spinT = `rotateY(${s.spin}deg)`;
       worlds.forEach((w) => (w.style.transform = worldT));
       spinners.forEach((sp) => (sp.style.transform = spinT));
-      layers.forEach((l) => (l.style.opacity = String(s.alpha)));
+      // Figma: the ring fades in "back edge first, then the front"
+      layers.forEach((l) => (l.style.opacity = String(l.dataset.ringLayer === "front" ? s.alpha * s.front : s.alpha)));
 
-      // which cards are on the near half of the ring right now?
+      // Near or far side? The orb is flat and the ring passes over it, so a hard swap between the
+      // back copy (behind the orb) and the front copy (in front of it) made each card pop through
+      // the orb as it turned side-on. Instead the front copy fades in over a short arc while the
+      // card comes round, so it emerges from the orb rather than jumping over it.
+      const base = 1 - s.ghost * 0.65;
       angles.forEach((a, i) => {
         const z = Math.cos(((a + s.spin) * Math.PI) / 180); // > 0 = facing us (near side)
-        const isFront = z > 0;
-        if (lastFront[i] !== isFront) {
-          front[i].style.visibility = isFront ? "visible" : "hidden";
-          back[i].style.visibility = isFront ? "hidden" : "visible";
-          lastFront[i] = isFront;
-        }
+        const t = Math.min(1, Math.max(0, (z - FADE_FROM) / (FADE_TO - FADE_FROM)));
+        const k = Math.round(t * t * (3 - 2 * t) * 100) / 100; // smoothstep, rounded so unchanged frames skip the DOM
+        const key = k * 1000 + base;
+        if (lastMix[i] === key) return;
+        lastMix[i] = key;
+        // "inherit", not "visible": a child set to visible would stay on screen when its layer is hidden
+        front[i].style.visibility = k > 0 ? "inherit" : "hidden";
+        front[i].style.opacity = String(base * k);
+        back[i].style.visibility = k < 1 ? "inherit" : "hidden";
+        back[i].style.opacity = String(base);
       });
 
       // ghostly -> full colour (only touch the filter while it changes)
       if (s.ghost !== lastGhost) {
         const g = s.ghost;
         const f = g > 0.001 ? `grayscale(${g}) blur(${(g * 4).toFixed(2)}px)` : "none";
-        const o = String(1 - g * 0.65);
-        [...back, ...front].forEach((c) => {
-          c.style.filter = f;
-          c.style.opacity = o;
-        });
+        [...back, ...front].forEach((c) => (c.style.filter = f));
         lastGhost = g;
       }
     };
@@ -151,25 +164,30 @@ export function useRingDriver(active: boolean, stageRef: React.RefObject<HTMLEle
   }, [stageRef]);
 
   // entry animation: once, when `active` first becomes true
+  const entry = useRef<gsap.core.Timeline | null>(null);
+  const spin = useRef<gsap.core.Tween | null>(null);
   useEffect(() => {
     if (!active || played.current) return;
     played.current = true;
     const s = state.current;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      Object.assign(s, RING_END);
-      return;
-    }
-    const tl = gsap.timeline();
-    tl.to(s, { alpha: 1, duration: 0.6, ease: "power1.out" }, 0)
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return void Object.assign(s, RING_END);
+    entry.current = gsap
+      .timeline()
+      .to(s, { alpha: 1, duration: 0.6, ease: "power1.out" }, 0)
+      .to(s, { front: 1, duration: 0.7, ease: "power1.out" }, 0.4) // the front half follows the back
       .to(s, { spin: RING_END.spin, scale: 1, tilt: RING_END.tilt, duration: 2.6, ease: "power3.out" }, 0.15)
       .to(s, { ghost: 0, duration: 1.6, ease: "power2.inOut" }, 0.7)
       // then keep rotating slowly and continuously
       .add(() => {
-        gsap.to(s, { spin: "+=360", duration: 80, ease: "none", repeat: -1 });
+        spin.current = gsap.to(s, { spin: "+=360", duration: 80, ease: "none", repeat: -1 });
       });
-    return () => {
-      tl.kill();
-    };
   }, [active]);
+
+  useEffect(
+    () => () => {
+      entry.current?.kill();
+      spin.current?.kill();
+    },
+    [],
+  );
 }

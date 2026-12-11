@@ -15,11 +15,17 @@ import { lockScroll, unlockScroll } from "@/lib/lenis";
      diagonal (slow -> fast -> soft landing), scaling from its top-left corner. Only one logo on screen.
   4. NAV FADES IN: nav items fade in and drop into place left -> right. Then unlock scroll.
 
-  Extras: plays once per browser session, Esc key skips (keyboard accessibility), skipped for reduced motion,
-  and falls back straight to the logo if the video can't autoplay.
+  Figma: "On page load, play RIOO's intro video". So it plays on every full page load (a reload
+  included), but not again when you come back to Home from another page of the site.
+
+  Extras: a Skip button and the Esc key skip it, it's skipped for reduced motion, and it falls back
+  straight to the logo if the video can't autoplay.
 */
 
-const SEEN_KEY = "rioo-intro-seen";
+// Set once the intro has handed off to the page. It survives client-side navigation (going back
+// to Home doesn't replay it) and resets on a full page load. It's only set when the handoff starts,
+// not when the effect runs, because React runs effects twice in development (Strict Mode).
+let playedThisLoad = false;
 const VIDEO = { w: 1280, h: 720 }; // intro video size
 // Where the logo sits in the video's last frame (measured from the frame, in video pixels)
 const LOGO_IN_VIDEO = { cx: 676, cy: 370.5, w: 872 };
@@ -31,11 +37,9 @@ export default function Preloader() {
   const video = useRef<HTMLVideoElement>(null);
   const logo = useRef<HTMLImageElement>(null);
   const started = useRef(false);
+  const [canSkip, setCanSkip] = useState(false);
 
   function finish() {
-    try {
-      sessionStorage.setItem(SEEN_KEY, "1");
-    } catch {}
     document.documentElement.dataset.intro = "done";
     unlockScroll();
     setActive(false);
@@ -44,6 +48,8 @@ export default function Preloader() {
   function handoff(early = false) {
     if (started.current || !root.current || !video.current || !logo.current) return;
     started.current = true;
+    playedThisLoad = true;
+    setCanSkip(false);
     const v = video.current;
     const l = logo.current;
     const overlay = root.current;
@@ -89,11 +95,7 @@ export default function Preloader() {
 
   useLayoutEffect(() => {
     const html = document.documentElement;
-    let seen = false;
-    try {
-      // add ?intro to the URL to replay it (handy while testing)
-      seen = sessionStorage.getItem(SEEN_KEY) === "1" && !new URLSearchParams(location.search).has("intro");
-    } catch {}
+    const seen = playedThisLoad;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (seen || reduce) {
@@ -109,23 +111,33 @@ export default function Preloader() {
     window.scrollTo(0, 0);
     lockScroll();
 
+    let alive = true; // false once this effect is torn down, so its callbacks stop acting
     const v = video.current!;
     v.muted = true; // required for autoplay on iOS
     v.src = window.innerWidth < 768 ? "/videos/rioo-intro-480.mp4" : "/videos/rioo-intro-720.mp4";
-    v.play().catch(() => handoff(true)); // autoplay blocked (e.g. low-power mode) -> go straight to the logo
+    v.play().catch(() => alive && handoff(true)); // autoplay blocked (e.g. low-power mode) -> go straight to the logo
 
     // If the video hasn't started after 4s (slow network), don't keep people waiting
     const fallback = window.setTimeout(() => {
       if (v.paused || v.readyState < 2) handoff(true);
     }, 4000);
+    const showSkip = window.setTimeout(() => !started.current && setCanSkip(true), 1200);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") handoff(true);
     };
     window.addEventListener("keydown", onKey);
 
     return () => {
+      alive = false;
       window.clearTimeout(fallback);
+      window.clearTimeout(showSkip);
       window.removeEventListener("keydown", onKey);
+      // Torn down before the handoff (React's dev double-run, or leaving the page mid-intro):
+      // never leave the page locked. A handoff in progress unlocks itself when it finishes.
+      if (!started.current) {
+        v.pause();
+        unlockScroll();
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -145,6 +157,14 @@ export default function Preloader() {
         onEnded={() => handoff(false)}
         onError={() => handoff(true)}
       />
+      <button
+        type="button"
+        onClick={() => handoff(true)}
+        className={`absolute right-5 bottom-5 rounded-full border border-white/20 px-4 py-2 text-xs tracking-wide text-white/70 transition-opacity duration-500 hover:border-white/50 hover:text-white sm:right-8 sm:bottom-8 ${canSkip ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        tabIndex={canSkip ? 0 : -1}
+      >
+        Skip intro
+      </button>
       {/* eslint-disable-next-line @next/next/no-img-element -- needs to be a plain element GSAP can move freely */}
       <img ref={logo} src="/images/rioo-logo.svg" alt="" aria-hidden="true" className="invisible fixed left-0 top-0 opacity-0" />
     </div>

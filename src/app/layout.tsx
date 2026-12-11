@@ -29,11 +29,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${montserrat.variable} antialiased`} suppressHydrationWarning>
       <head>
-        {/* Runs before the first paint: if the intro was already seen this session (or the user prefers
-            reduced motion), mark it done so the preloader overlay is never painted. */}
+        {/* Runs before the first paint: if the user prefers reduced motion, mark the intro done so the
+            preloader overlay is never painted. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if((sessionStorage.getItem("rioo-intro-seen")==="1"&&!/[?&]intro/.test(location.search))||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="done"}catch(e){}`,
+            __html: `try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="done"}catch(e){}`,
           }}
         />
       </head>
