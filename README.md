@@ -49,9 +49,12 @@ supabase/                schema.sql (tables + RLS), seed.sql (generated)
 
 - **Font:** the Figma file uses Gotham, which is a paid font, so the site uses Montserrat (self-hosted variable font, OFL).
 - **Copy and images:** headline, address, project and client content come from RIOO's company profile and brand guideline. Thumbnails were cut from the profile PDF, and client logos from its "Who we work with" page.
-- **Footer glow:** built with layered CSS gradients that only animate transform and opacity, instead of a video or WebGL, to stay light on phones.
+- **Footer glow:** a WebGL shader, as the notes ask (half resolution, ~30 fps, paused off-screen); the CSS gradient version remains as the fallback where WebGL isn't available.
 - **Card hover:** the notes ask for video previews, but there are no preview videos in the assets, so the image slowly pushes in instead.
 - **Work filters:** "Web & Mobile" was added to the Sort By list because it's one of RIOO's services. Industry filters come from the pill panel (`/work?industry=…`).
+- **Hero headline:** the design's text "A line that would align with RIOO" is a placeholder, so the hero reads "We create ideas that echo."
+- **No invented numbers:** the Social Media case studies skip the Figma's results grid (1.2M+, 70K+ …), since those numbers aren't tied to any project in the company profile, and "The Result" row only appears where the profile states a real outcome.
+- **Missing video assets:** apart from the intro, there are no videos, so the TVC "Behind the scenes" block shows more work from the category, and the Web highlights are close-ups of the site image instead of screen recordings.
 - **Card ring:** built in CSS 3D (no WebGL). The ring is drawn twice so the back cards pass behind the orb.
 
 ## Performance
