@@ -41,10 +41,14 @@ export default function ClientsWheel({ clients }: { clients: Client[] }) {
       const wheel = section.querySelector<HTMLElement>("[data-wheel]")!;
       let pos = 0; // current wheel position, in clients (0 = first client at the apex)
       let current = -1;
+      // "appear" (Figma: Wheel Carousel setting): when the section comes into view the names swing up
+      // along the curve into place and fade in. 0 = not yet, 1 = in place.
+      const appear = { k: 0 };
 
       const render = () => {
+        const swing = (1 - appear.k) * 3; // names start 3 places further down the curve
         items.forEach((el, i) => {
-          const d = i - pos; // distance from the apex, in clients
+          const d = i - pos + swing; // distance from the apex, in clients
           const ad = Math.abs(d);
           if (ad > 7.5) {
             el.style.visibility = "hidden";
@@ -52,7 +56,7 @@ export default function ClientsWheel({ clients }: { clients: Client[] }) {
           }
           el.style.visibility = "visible";
           el.style.transform = `rotate(${(d * STEP_DEG).toFixed(3)}deg) translate(var(--wheel-r), -50%)`;
-          el.style.opacity = String(Math.max(0, 1 - ad * 0.14).toFixed(3));
+          el.style.opacity = String((Math.max(0, 1 - ad * 0.14) * appear.k).toFixed(3));
         });
         const idx = Math.round(pos);
         if (idx !== current) {
@@ -72,6 +76,18 @@ export default function ClientsWheel({ clients }: { clients: Client[] }) {
         },
       });
       render();
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        appear.k = 1;
+        render();
+      } else {
+        ScrollTrigger.create({
+          trigger: section,
+          start: "top 70%",
+          once: true,
+          onEnter: () => gsap.to(appear, { k: 1, duration: 1.4, ease: "expo.out", onUpdate: render }),
+        });
+      }
 
       const scrollFor = (i: number) => st.start + (i / (n - 1)) * (st.end - st.start);
       const nearest = (y: number) => gsap.utils.clamp(0, n - 1, Math.round(((y - st.start) / (st.end - st.start)) * (n - 1)));
