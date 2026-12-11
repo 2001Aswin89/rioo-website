@@ -33,10 +33,11 @@ export type RingState = {
   scale: number;
   ghost: number; // 1 = ghostly (grey, blurred, see-through), 0 = full colour
   alpha: number; // overall opacity
+  front: number; // extra opacity of the front half (0 -> 1 just after the back: "back edge first")
 };
 
-export const RING_START: RingState = { spin: -150, tilt: -38, scale: 0.32, ghost: 1, alpha: 0 };
-export const RING_END: RingState = { spin: 0, tilt: -12, scale: 1, ghost: 0, alpha: 1 };
+export const RING_START: RingState = { spin: -150, tilt: -38, scale: 0.32, ghost: 1, alpha: 0, front: 0 };
+export const RING_END: RingState = { spin: 0, tilt: -12, scale: 1, ghost: 0, alpha: 1, front: 1 };
 
 /* the arc (as cos of the card's angle) over which a card fades from the back copy to the front copy */
 const FADE_FROM = -0.02;
@@ -94,7 +95,7 @@ export function useRingDriver(active: boolean, stageRef: React.RefObject<HTMLEle
     const render = () => {
       const s = state.current;
       // nothing moved since the last frame -> no DOM writes at all
-      const key = `${s.spin.toFixed(3)}|${s.tilt}|${s.scale}|${s.alpha}|${s.ghost}`;
+      const key = `${s.spin.toFixed(3)}|${s.tilt}|${s.scale}|${s.alpha}|${s.ghost}|${s.front}`;
       if (key === last) return;
       last = key;
       // while the ring is fully transparent, take it out of rendering completely (3D layers cost
@@ -109,7 +110,8 @@ export function useRingDriver(active: boolean, stageRef: React.RefObject<HTMLEle
       const spinT = `rotateY(${s.spin}deg)`;
       worlds.forEach((w) => (w.style.transform = worldT));
       spinners.forEach((sp) => (sp.style.transform = spinT));
-      layers.forEach((l) => (l.style.opacity = String(s.alpha)));
+      // Figma: the ring fades in "back edge first, then the front"
+      layers.forEach((l) => (l.style.opacity = String(l.dataset.ringLayer === "front" ? s.alpha * s.front : s.alpha)));
 
       // Near or far side? The orb is flat and the ring passes over it, so a hard swap between the
       // back copy (behind the orb) and the front copy (in front of it) made each card pop through
@@ -172,6 +174,7 @@ export function useRingDriver(active: boolean, stageRef: React.RefObject<HTMLEle
     entry.current = gsap
       .timeline()
       .to(s, { alpha: 1, duration: 0.6, ease: "power1.out" }, 0)
+      .to(s, { front: 1, duration: 0.7, ease: "power1.out" }, 0.4) // the front half follows the back
       .to(s, { spin: RING_END.spin, scale: 1, tilt: RING_END.tilt, duration: 2.6, ease: "power3.out" }, 0.15)
       .to(s, { ghost: 0, duration: 1.6, ease: "power2.inOut" }, 0.7)
       // then keep rotating slowly and continuously
