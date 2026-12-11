@@ -70,12 +70,13 @@ export default function HomeStage({ featured, children }: { featured: Project[];
         },
       );
 
-      // ring plays once the orb is (almost) full size, and folds away if you scroll back above that point
+      // ring plays once the orb is (almost) full size. Figma: "plays once and doesn't reverse when
+      // scrolling back up. The ring stays in its final position."
       ScrollTrigger.create({
         trigger: root.current,
         start: () => `top+=${window.innerHeight * 0.92} top`,
+        once: true,
         onEnter: () => setRingActive(true),
-        onLeaveBack: () => setRingActive(false),
       });
     },
     { scope: root },

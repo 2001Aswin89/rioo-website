@@ -23,8 +23,6 @@ import type { Project } from "@/lib/types";
   1. A faint, tilted ring of ghostly cards (see-through, colourless, slightly blurred) fades in, back first.
   2. It spins and grows toward the camera while the tilt flattens; cards gain colour and sharpness.
   3. It eases into its final position, then keeps rotating slowly forever. It never reverses.
-  Scrolling back above that point folds the ring away again (the orb is shrinking), and scrolling
-  down replays the entry from wherever the ring had spun to.
 */
 
 type Props = { projects: Project[]; active: boolean; layer: "back" | "front"; state: RingState };
@@ -163,39 +161,18 @@ export function useRingDriver(active: boolean, stageRef: React.RefObject<HTMLEle
     };
   }, [stageRef]);
 
-  // entry when the orb reaches full size; exit when you scroll back above that point, so the ring
-  // never floats over the hero once the orb has shrunk again. Each entry starts from where the ring
-  // has spun to, so it never jumps or turns backwards.
+  // entry animation: once, when `active` first becomes true
   const entry = useRef<gsap.core.Timeline | null>(null);
   const spin = useRef<gsap.core.Tween | null>(null);
   useEffect(() => {
-    const s = state.current;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (!active) {
-      if (!played.current) return;
-      entry.current?.kill();
-      spin.current?.kill();
-      if (reduce) return void Object.assign(s, { alpha: 0 });
-      // fold back into the orb: fade, shrink and tilt away together, quickly
-      entry.current = gsap.timeline().to(s, { alpha: 0, scale: 0.6, tilt: -30, ghost: 0.6, duration: 0.45, ease: "power2.in" });
-      return;
-    }
-
+    if (!active || played.current) return;
     played.current = true;
-    entry.current?.kill();
-    spin.current?.kill();
-    if (reduce) return void Object.assign(s, { ...RING_END, spin: s.spin });
-
-    // a fresh entry starts from the ghostly, tilted start; a re-entry while still fading out picks up
-    // from there. Either way the spin only moves forward from where it is now (no jumps).
-    const fresh = s.alpha < 0.01;
-    if (fresh) Object.assign(s, { ...RING_START, spin: s.spin });
-    const end = s.spin + (fresh ? -RING_START.spin : 40);
+    const s = state.current;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return void Object.assign(s, RING_END);
     entry.current = gsap
       .timeline()
       .to(s, { alpha: 1, duration: 0.6, ease: "power1.out" }, 0)
-      .to(s, { spin: end, scale: 1, tilt: RING_END.tilt, duration: 2.6, ease: "power3.out" }, 0.15)
+      .to(s, { spin: RING_END.spin, scale: 1, tilt: RING_END.tilt, duration: 2.6, ease: "power3.out" }, 0.15)
       .to(s, { ghost: 0, duration: 1.6, ease: "power2.inOut" }, 0.7)
       // then keep rotating slowly and continuously
       .add(() => {
